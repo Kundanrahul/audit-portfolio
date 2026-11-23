@@ -15,7 +15,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
   const hasMore = filteredFindings.length > visibleCount
 
   return (
-    <main className="w-full bg-slate-900 text-slate-100 font-hacker px-4 py-10">
+    <main className="w-full bg-slate-900 text-slate-100 font-hacker px-4 py-10 animate-fadeIn">
 <div className="max-w-6xl mx-auto">
 {/* heading box */}
 <div className="w-full flex justify-center mb-10">
