@@ -1,30 +1,65 @@
+
 @import "tailwindcss";
 
-/* heading font */
+/* Heading font */
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
 
-/* Theme */
+/* ========================= */
+/* MIDNIGHT GRAPHITE THEME   */
+/* ========================= */
+
 :root {
-  --background: #0f172a;
-  --foreground: #ededed;
+  /* Main colors */
+  --background: #101113;
+  --foreground: #F0F1F3;
+
+  /* Surfaces */
+  --surface: #16191D;
+  --surface-card: #1B1F24;
+  --surface-border: #292E35;
+
+  /* Typography */
+  --muted: #9299A3;
+
+  /* Accent */
+  --accent: #55B9D5;
+  --accent-hover: #76D1E8;
 }
 
 @theme inline {
+  /* Core theme */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-capri: #00BFFF;
-  --color-slate-900: #0f172a;
-  --color-slate-800: #1e293b;
-  --color-slate-700: #334155;
+  /* Accent */
+  --color-capri: var(--accent);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
 
+  /* Surfaces */
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-surface-border: var(--surface-border);
+
+  /* Text */
+  --color-muted: var(--muted);
+
+  /* Slate overrides */
+  --color-slate-900: #101113;
+  --color-slate-800: #16191D;
+  --color-slate-700: #292E35;
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-hacker: var(--font-hacker);
   --font-heading: 'Orbitron', sans-serif;
 }
 
-/* Base */
+/* ========================= */
+/* BASE                      */
+/* ========================= */
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -32,7 +67,7 @@ body {
 }
 
 /* ========================= */
-/* TRUE INFINITE SCROLL   */
+/* TRUE INFINITE SCROLL      */
 /* ========================= */
 
 .scroll-wrapper {
@@ -45,7 +80,7 @@ body {
   display: flex;
   width: max-content;
 
-  /* no gap here — critical for perfect loop */
+  /* No gap here — critical for perfect loop */
   gap: 0;
 
   animation: scrollMove 18s linear infinite;
@@ -82,16 +117,15 @@ body {
   }
 }
 
-/* cards */
+/* ========================= */
+/* PROTOCOL CARDS            */
+/* ========================= */
+
 .protocol-card {
   flex: 0 0 auto;
   min-width: 120px;
   text-align: center;
   opacity: 0.9;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.protocol-card {
   transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
 }
 
@@ -103,31 +137,31 @@ body {
 .protocol-card:hover {
   opacity: 1;
   transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 .protocol-card:hover .protocol-logo {
   transform: scale(0.7) rotate(2deg);
 }
 
-/* logo */
+/* Logo */
 .protocol-logo {
   width: 56px;
   height: 56px;
   margin: 0 auto;
   border-radius: 9999px;
-  border: 1px solid #334155;
+  border: 1px solid var(--surface-border);
   object-fit: cover;
   will-change: transform;
   image-rendering: auto;
 }
 
-/* name */
+/* Name */
 .protocol-name {
   display: block;
   margin-top: 6px;
   font-size: 12px;
-  color: #cbd5f5;
+  color: #B0BAC6;
   line-height: 1.2;
 }
 
@@ -135,10 +169,12 @@ body {
   .protocol-card {
     min-width: 130px;
   }
+
   .protocol-logo {
     width: 60px;
     height: 60px;
   }
+
   .protocol-name {
     font-size: 13px;
   }
@@ -148,21 +184,29 @@ body {
   .protocol-card {
     min-width: 150px;
   }
+
   .protocol-logo {
     width: 64px;
     height: 64px;
   }
+
   .protocol-name {
     font-size: 14px;
   }
 }
+
 /* ========================= */
-/* Animations */
+/* ANIMATIONS                */
 /* ========================= */
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .animate-float {
@@ -170,8 +214,15 @@ body {
 }
 
 @keyframes fadeIn {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fadeIn {
@@ -179,15 +230,23 @@ body {
 }
 
 @keyframes pulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
 }
 
 .animate-pulse {
   animation: pulse 3s infinite;
 }
 
-/* reduce motion */
+/* ========================= */
+/* REDUCED MOTION            */
+/* ========================= */
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .scroll-track {
@@ -195,7 +254,10 @@ body {
   }
 }
 
-/* background */
+/* ========================= */
+/* APP BACKGROUND            */
+/* ========================= */
+
 .bg-app {
   background: var(--background);
 }
