@@ -173,7 +173,7 @@ export default async function Home() {
               tracking-[0.17em]
               text-accent
             ">
-              Independent Security Research
+              Independent Security Researcher
             </span>
           </div>
 
@@ -606,35 +606,30 @@ export default async function Home() {
 
       {/* MID HEADING */}
 
-      {midHeading && (
-        <section className="
-          mt-16 sm:mt-20
-          rounded-xl
-          border-y border-surface-border
-          bg-surface/30
-          px-5 py-7 sm:px-8 sm:py-9
-          text-center
-        ">
-          <h2 className="
-            mx-auto
-            max-w-3xl
-            text-sm sm:text-base lg:text-lg
-            font-semibold
-            leading-relaxed
-            tracking-wide
-            text-foreground/80
-          ">
-            {midHeading.content}
-          </h2>
+{/* MID HEADING */}
 
-          <div className="
-            mx-auto mt-4
-            h-[2px] w-10
-            rounded-full
-            bg-accent
-          " />
-        </section>
-      )}
+{midHeading && (
+  <section className="mt-16 sm:mt-20 px-4 text-center">
+    <h2 className="
+      mx-auto
+      max-w-3xl
+      text-sm sm:text-base lg:text-lg
+      font-medium
+      leading-relaxed
+      tracking-wide
+      text-muted
+    ">
+      {midHeading.content}
+    </h2>
+
+    <div className="
+      mx-auto mt-4
+      h-[2px] w-10
+      rounded-full
+      bg-accent
+    " />
+  </section>
+)}
 
       {/* LATEST FINDINGS */}
 
@@ -656,19 +651,7 @@ export default async function Home() {
               tracking-[0.2em]
               text-accent
             ">
-              Security Research
-            </p>
-
-            <h2 className="
-              text-lg sm:text-xl lg:text-2xl
-              font-semibold
-              text-foreground
-            ">
               Latest Findings
-            </h2>
-
-            <p className="mt-1 text-xs sm:text-sm text-muted">
-              Recent reported vulnerabilities and audit results.
             </p>
           </div>
 
