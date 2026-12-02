@@ -154,36 +154,86 @@ export default function ContestsList({
                 {protocols.length > 0 ? (
                   <div className="space-y-3">
 
-                    {protocols.slice(0, 3).map((protocol: any) => (
-                      <div
-                        key={protocol._key}
-                        className="flex items-center justify-between gap-3"
-                      >
+                    {protocols.slice(0, 3).map((protocol: any) => {
+                      const findings = protocol.findings ?? []
 
-                        <span className="
-                          min-w-0
-                          truncate
-                          text-sm
-                          text-foreground/85
-                        ">
-                          {protocol.protocolName}
-                        </span>
+                      const severityCounts = {
+                        high: findings.filter(
+                          (f: any) => f.severity?.toLowerCase() === "high"
+                        ).length,
+                        medium: findings.filter(
+                          (f: any) => f.severity?.toLowerCase() === "medium"
+                        ).length,
+                        low: findings.filter(
+                          (f: any) => f.severity?.toLowerCase() === "low"
+                        ).length,
+                      }
 
-                        <span className="
-                          shrink-0
-                          rounded-md
-                          border border-surface-border
-                          bg-background/60
-                          px-2 py-1
-                          text-[10px]
-                          tabular-nums
-                          text-muted
-                        ">
-                          {protocol.findings?.length || 0} findings
-                        </span>
+                      return (
+                        <div
+                          key={protocol._key}
+                          className="flex items-center justify-between gap-3"
+                        >
 
-                      </div>
-                    ))}
+                          <span className="
+                            min-w-0
+                            truncate
+                            text-sm
+                            text-foreground/85
+                          ">
+                            {protocol.protocolName}
+                          </span>
+
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            {severityCounts.high > 0 && (
+                              <span className="
+                                rounded-md
+                                border border-rose-500/25
+                                bg-rose-500/10
+                                px-2 py-1
+                                text-[10px]
+                                font-semibold
+                                tabular-nums
+                                text-rose-400
+                              ">
+                                {severityCounts.high}H
+                              </span>
+                            )}
+
+                            {severityCounts.medium > 0 && (
+                              <span className="
+                                rounded-md
+                                border border-amber-500/25
+                                bg-amber-500/10
+                                px-2 py-1
+                                text-[10px]
+                                font-semibold
+                                tabular-nums
+                                text-amber-400
+                              ">
+                                {severityCounts.medium}M
+                              </span>
+                            )}
+
+                            {severityCounts.low > 0 && (
+                              <span className="
+                                rounded-md
+                                border border-emerald-500/25
+                                bg-emerald-500/10
+                                px-2 py-1
+                                text-[10px]
+                                font-semibold
+                                tabular-nums
+                                text-emerald-400
+                              ">
+                                {severityCounts.low}L
+                              </span>
+                            )}
+                          </div>
+
+                        </div>
+                      )
+                    })}
 
                     {protocols.length > 3 && (
                       <p className="pt-1 text-xs text-muted">
