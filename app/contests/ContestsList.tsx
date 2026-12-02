@@ -45,7 +45,7 @@ export default function ContestsList({
         xl:grid-cols-3
       ">
 
-        {initialContests.map((contest: any, index: number) => {
+        {initialContests.map((contest: any) => {
           const protocols = contest.protocols ?? []
 
           const totalFindings = protocols.reduce(
@@ -108,15 +108,6 @@ export default function ContestsList({
                   <ShieldCheckIcon className="h-5 w-5" />
                 </div>
 
-                <span className="
-                  text-[10px]
-                  font-semibold
-                  tracking-[0.16em]
-                  text-muted
-                ">
-                  CONTEST {String(index + 1).padStart(2, "0")}
-                </span>
-
               </div>
 
               {/* CONTEST NAME */}
@@ -149,23 +140,16 @@ export default function ContestsList({
 
               <div className="flex-1">
 
-                <div className="mb-3 flex items-center justify-between">
-
-                  <h3 className="
-                    text-[10px]
-                    font-semibold
-                    uppercase
-                    tracking-[0.16em]
-                    text-muted
-                  ">
-                    Protocols
-                  </h3>
-
-                  <span className="text-xs tabular-nums text-muted">
-                    {protocols.length}
-                  </span>
-
-                </div>
+                <h3 className="
+                  mb-3
+                  text-[10px]
+                  font-semibold
+                  uppercase
+                  tracking-[0.16em]
+                  text-muted
+                ">
+                  Protocols
+                </h3>
 
                 {protocols.length > 0 ? (
                   <div className="space-y-3">
