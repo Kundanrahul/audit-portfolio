@@ -1,6 +1,44 @@
+
 import { notFound } from "next/navigation"
 import { client } from "@/sanity/lib/client"
 import { contestByIdQuery } from "@/sanity/lib/queries"
+
+function getSeverityStyle(severity?: string) {
+  switch (severity?.toLowerCase()) {
+    case "critical":
+      return "border-red-500/25 bg-red-500/10 text-red-400"
+
+    case "high":
+      return "border-rose-500/25 bg-rose-500/10 text-rose-400"
+
+    case "medium":
+      return "border-amber-500/25 bg-amber-500/10 text-amber-400"
+
+    case "low":
+      return "border-emerald-500/25 bg-emerald-500/10 text-emerald-400"
+
+    case "info":
+    case "informational":
+      return "border-slate-500/25 bg-slate-500/10 text-slate-400"
+
+    default:
+      return "border-surface-border bg-surface text-muted"
+  }
+}
+
+function formatDate(date?: string) {
+  if (!date) return "-"
+
+  const parsedDate = new Date(date)
+
+  if (Number.isNaN(parsedDate.getTime())) return "-"
+
+  return parsedDate.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  })
+}
 
 export default async function ContestDetail({
   params,
@@ -10,6 +48,7 @@ export default async function ContestDetail({
   const { id } = await params
 
   let contest: any
+
   try {
     contest = await client.fetch(contestByIdQuery, { id })
   } catch {
@@ -20,86 +59,533 @@ export default async function ContestDetail({
     notFound()
   }
 
+  const protocols = contest.protocols ?? []
+
+  const totalFindings = protocols.reduce(
+    (total: number, protocol: any) =>
+      total + (protocol.findings?.length || 0),
+    0
+  )
+
   return (
-    <main className="bg-slate-900 text-slate-100 font-hacker min-h-screen">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        {/* Contest Title */}
-        <div className="w-full flex justify-center mb-6"> 
-          <div className="bg-slate-800/20 border border-slate-700 rounded-md px-6 py-3 flex justify-center items-center">
-           <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-capri animate-glow text-center">
-             {contest.name} 
-             </h1> 
-             </div>
+    <main className="
+      mx-auto
+      min-h-screen
+      w-full
+      max-w-6xl
+      px-4 sm:px-6
+      py-10 sm:py-14 lg:py-16
+      animate-fadeIn
+    ">
+
+      {/* CONTEST HEADER */}
+
+      <section className="
+        relative
+        overflow-hidden
+        rounded-2xl
+        border border-surface-border
+        bg-surface/70
+        px-5 py-7 sm:px-8 sm:py-9
+        shadow-[0_12px_35px_rgba(0,0,0,0.15)]
+      ">
+
+        <div className="
+          pointer-events-none
+          absolute -right-20 -top-24
+          h-64 w-64
+          rounded-full
+          bg-accent/[0.06]
+          blur-3xl
+        " />
+
+        <div className="relative">
+
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+
+            <span className="
+              rounded-full
+              border border-accent/25
+              bg-accent/10
+              px-3 py-1
+              text-[10px]
+              font-semibold
+              uppercase
+              tracking-[0.16em]
+              text-accent
+            ">
+              Security Contest
+            </span>
+
+            <span className="
+              rounded-full
+              border border-surface-border
+              bg-background/60
+              px-3 py-1
+              text-[10px]
+              font-medium
+              uppercase
+              tracking-wider
+              text-muted
+            ">
+              {protocols.length} {protocols.length === 1 ? "Protocol" : "Protocols"}
+            </span>
+
           </div>
 
-        {/* Meta Info */}
-        <p className="text-xs sm:text-sm lg:text-base text-slate-400 mb-3 sm:mb-4">
-          Platform: {contest.platform || "-"} | Date:{" "}
-          {contest.date ? new Date(contest.date).toLocaleDateString() : "-"}
-        </p>
+          <h1 className="
+            text-center
+            text-2xl sm:text-3xl lg:text-4xl
+            font-bold
+            leading-tight
+            tracking-wide
+            text-foreground
+            break-words
+          ">
+            {contest.name}
+          </h1>
 
-        {contest.protocols?.map((protocol: any) => (
-          <div key={protocol._key} className="mb-8 sm:mb-12">
-            <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-slate-200 mb-3 sm:mb-4">
-              {protocol.protocolName}
+          <div className="
+            mx-auto mt-5
+            h-[2px] w-12
+            rounded-full
+            bg-accent
+          " />
+
+          <div className="
+            mt-6
+            flex flex-wrap
+            items-center
+            justify-center
+            gap-x-8 gap-y-4
+          ">
+
+            <div className="text-center">
+              <p className="
+                text-[10px]
+                uppercase
+                tracking-[0.15em]
+                text-muted
+              ">
+                Platform
+              </p>
+
+              <p className="mt-1 text-sm font-medium text-foreground">
+                {contest.platform || "-"}
+              </p>
+            </div>
+
+            <div className="hidden sm:block h-8 w-px bg-surface-border" />
+
+            <div className="text-center">
+              <p className="
+                text-[10px]
+                uppercase
+                tracking-[0.15em]
+                text-muted
+              ">
+                Contest date
+              </p>
+
+              <p className="mt-1 text-sm font-medium text-foreground">
+                {formatDate(contest.date)}
+              </p>
+            </div>
+
+            <div className="hidden sm:block h-8 w-px bg-surface-border" />
+
+            <div className="text-center">
+              <p className="
+                text-[10px]
+                uppercase
+                tracking-[0.15em]
+                text-muted
+              ">
+                Total findings
+              </p>
+
+              <p className="
+                mt-1
+                text-sm
+                font-semibold
+                tabular-nums
+                text-accent
+              ">
+                {totalFindings}
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* PROTOCOL SECTIONS */}
+
+      <section className="mt-10 sm:mt-14">
+
+        <div className="mb-6 flex items-center justify-between gap-4">
+
+          <div>
+            <h2 className="text-lg sm:text-xl font-semibold text-foreground">
+              Audit Findings
             </h2>
 
-            {/* Responsive Table */}
-            <div className="overflow-x-auto rounded-lg border border-slate-800 shadow-lg">
-              <table className="min-w-full text-left text-xs sm:text-sm lg:text-base">
-                <thead className="bg-slate-800 text-slate-200">
-                  <tr>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Severity</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Issue</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Platform</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Protocol</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Contest</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Report</th>
-                    <th className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">Date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {protocol.findings?.map((f: any) => (
-                    <tr
-                      key={f._key}
-                      className="border-t border-slate-700 hover:bg-slate-900/40 transition"
-                    >
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">{f.severity}</td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4 font-medium">{f.title}</td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">{f.platform}</td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">{f.protocol}</td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">{f.contest}</td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">
-                        {f.pocLink ? (
-                          <a
-                            href={f.pocLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-capri underline"
-                          >
-                            Report
-                          </a>
-                        ) : (
-                          "-"
-                        )}
-                      </td>
-                      <td className="px-2 py-2 sm:px-4 sm:py-3 lg:px-6 lg:py-4">
-                        {f.date ? new Date(f.date).toLocaleDateString() : "-"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <p className="mt-1 text-xs sm:text-sm text-muted">
+              Reported vulnerabilities organized by protocol.
+            </p>
           </div>
-        ))}
-      </div>
+
+          <span className="
+            shrink-0
+            rounded-lg
+            border border-surface-border
+            bg-surface
+            px-3 py-2
+            text-xs
+            tabular-nums
+            text-muted
+          ">
+            {totalFindings} Reports
+          </span>
+
+        </div>
+
+        {protocols.length > 0 ? (
+          <div className="space-y-8">
+
+            {protocols.map((protocol: any) => {
+              const findings = protocol.findings ?? []
+
+              return (
+                <section
+                  key={protocol._key}
+                  className="
+                    overflow-hidden
+                    rounded-2xl
+                    border border-surface-border
+                    bg-surface/60
+                    shadow-[0_8px_24px_rgba(0,0,0,0.12)]
+                  "
+                >
+
+                  {/* PROTOCOL HEADER */}
+
+                  <div className="
+                    flex flex-wrap
+                    items-center justify-between
+                    gap-3
+                    border-b border-surface-border
+                    bg-surface-card/70
+                    px-4 py-4 sm:px-6
+                  ">
+
+                    <div className="min-w-0">
+                      <p className="
+                        mb-1
+                        text-[9px]
+                        font-semibold
+                        uppercase
+                        tracking-[0.17em]
+                        text-muted
+                      ">
+                        Protocol
+                      </p>
+
+                      <h3 className="
+                        break-words
+                        text-base sm:text-lg
+                        font-semibold
+                        text-foreground
+                      ">
+                        {protocol.protocolName}
+                      </h3>
+                    </div>
+
+                    <span className="
+                      shrink-0
+                      rounded-lg
+                      border border-surface-border
+                      bg-background/60
+                      px-3 py-1.5
+                      text-xs
+                      tabular-nums
+                      text-muted
+                    ">
+                      {findings.length} Findings
+                    </span>
+
+                  </div>
+
+                  {/* EMPTY STATE */}
+
+                  {findings.length === 0 ? (
+                    <div className="px-5 py-8 text-center">
+                      <p className="text-sm text-muted">
+                        No findings recorded for this protocol.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      {/* MOBILE FINDING CARDS */}
+
+                      <div className="divide-y divide-surface-border md:hidden">
+
+                        {findings.map((f: any) => (
+                          <article
+                            key={f._key}
+                            className="space-y-3 px-4 py-4"
+                          >
+
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+
+                              <span className={`
+                                inline-flex items-center
+                                rounded-md
+                                border
+                                px-2.5 py-1
+                                text-[10px]
+                                font-semibold
+                                uppercase
+                                tracking-wider
+                                ${getSeverityStyle(f.severity)}
+                              `}>
+                                {f.severity || "Unspecified"}
+                              </span>
+
+                              <span className="text-[11px] text-muted">
+                                {formatDate(f.date)}
+                              </span>
+
+                            </div>
+
+                            <h4 className="
+                              text-sm
+                              font-semibold
+                              leading-relaxed
+                              text-foreground
+                            ">
+                              {f.title}
+                            </h4>
+
+                            <div className="
+                              grid grid-cols-2
+                              gap-3
+                              rounded-lg
+                              border border-surface-border
+                              bg-background/40
+                              p-3
+                            ">
+
+                              <div className="min-w-0">
+                                <p className="text-[9px] uppercase tracking-wider text-muted">
+                                  Platform
+                                </p>
+                                <p className="mt-1 truncate text-xs text-foreground/80">
+                                  {f.platform || "-"}
+                                </p>
+                              </div>
+
+                              <div className="min-w-0">
+                                <p className="text-[9px] uppercase tracking-wider text-muted">
+                                  Protocol
+                                </p>
+                                <p className="mt-1 truncate text-xs text-foreground/80">
+                                  {f.protocol || "-"}
+                                </p>
+                              </div>
+
+                              <div className="col-span-2 min-w-0">
+                                <p className="text-[9px] uppercase tracking-wider text-muted">
+                                  Contest
+                                </p>
+                                <p className="mt-1 truncate text-xs text-foreground/80">
+                                  {f.contest || "-"}
+                                </p>
+                              </div>
+
+                            </div>
+
+                            {f.pocLink ? (
+                              <a
+                                href={f.pocLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="
+                                  inline-flex items-center gap-2
+                                  text-xs font-semibold
+                                  text-accent
+                                  transition-colors
+                                  hover:text-accent-hover
+                                "
+                              >
+                                View Report
+                                <span aria-hidden="true">↗</span>
+                              </a>
+                            ) : (
+                              <span className="text-xs text-muted">
+                                Report unavailable
+                              </span>
+                            )}
+
+                          </article>
+                        ))}
+
+                      </div>
+
+                      {/* DESKTOP TABLE */}
+
+                      <div className="hidden overflow-x-auto md:block">
+
+                        <table className="
+                          w-full min-w-[850px]
+                          text-left text-sm
+                        ">
+
+                          <thead className="
+                            bg-background/50
+                            text-[10px]
+                            uppercase
+                            tracking-[0.12em]
+                            text-muted
+                          ">
+                            <tr>
+                              <th className="px-5 py-4 font-semibold">
+                                Severity
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Issue
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Platform
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Protocol
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Contest
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Report
+                              </th>
+
+                              <th className="px-5 py-4 font-semibold">
+                                Date
+                              </th>
+                            </tr>
+                          </thead>
+
+                          <tbody className="divide-y divide-surface-border">
+
+                            {findings.map((f: any) => (
+                              <tr
+                                key={f._key}
+                                className="
+                                  transition-colors duration-200
+                                  hover:bg-accent/[0.035]
+                                "
+                              >
+
+                                <td className="px-5 py-4 whitespace-nowrap">
+                                  <span className={`
+                                    inline-flex items-center
+                                    rounded-md
+                                    border
+                                    px-2.5 py-1
+                                    text-[10px]
+                                    font-semibold
+                                    uppercase
+                                    tracking-wider
+                                    ${getSeverityStyle(f.severity)}
+                                  `}>
+                                    {f.severity || "Unspecified"}
+                                  </span>
+                                </td>
+
+                                <td className="
+                                  max-w-[280px]
+                                  px-5 py-4
+                                  font-medium
+                                  leading-relaxed
+                                  text-foreground
+                                  whitespace-normal
+                                ">
+                                  {f.title}
+                                </td>
+
+                                <td className="px-5 py-4 text-muted whitespace-nowrap">
+                                  {f.platform || "-"}
+                                </td>
+
+                                <td className="px-5 py-4 text-muted whitespace-nowrap">
+                                  {f.protocol || "-"}
+                                </td>
+
+                                <td className="px-5 py-4 text-muted whitespace-nowrap">
+                                  {f.contest || "-"}
+                                </td>
+
+                                <td className="px-5 py-4 whitespace-nowrap">
+                                  {f.pocLink ? (
+                                    <a
+                                      href={f.pocLink}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="
+                                        font-semibold
+                                        text-accent
+                                        transition-colors
+                                        hover:text-accent-hover
+                                        hover:underline
+                                      "
+                                    >
+                                      View Report ↗
+                                    </a>
+                                  ) : (
+                                    <span className="text-muted">-</span>
+                                  )}
+                                </td>
+
+                                <td className="px-5 py-4 text-muted whitespace-nowrap">
+                                  {formatDate(f.date)}
+                                </td>
+
+                              </tr>
+                            ))}
+
+                          </tbody>
+                        </table>
+
+                      </div>
+                    </>
+                  )}
+
+                </section>
+              )
+            })}
+
+          </div>
+        ) : (
+          <div className="
+            rounded-2xl
+            border border-surface-border
+            bg-surface/60
+            px-6 py-12
+            text-center
+          ">
+            <p className="text-sm text-muted">
+              No protocol findings are available for this contest.
+            </p>
+          </div>
+        )}
+
+      </section>
+
     </main>
   )
 }
-
-
-
-
-
-
