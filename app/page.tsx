@@ -184,15 +184,16 @@ export default async function Home() {
             gap-2 sm:gap-3
             lg:justify-start
           ">
-            <h1 className="
-              text-3xl sm:text-4xl lg:text-5xl
-              font-bold
-              tracking-wide
-              text-foreground
-            ">
-              I'm <span className="text-accent">rox</span>
-            </h1>
-
+<h1 className="
+  font-hacker
+  text-3xl sm:text-4xl lg:text-5xl
+  font-bold
+  tracking-wide
+  text-foreground
+">
+  I'm <span className="font-hacker text-accent">rox</span>
+</h1>
+            
             <div className="h-11 w-11 sm:h-14 sm:w-14 shrink-0">
               <BlockchainAnimation />
             </div>
@@ -545,24 +546,16 @@ export default async function Home() {
         <div className="mb-6 flex items-end justify-between gap-4">
 
           <div>
-            <p className="
-              mb-2
-              text-[9px] sm:text-[10px]
-              font-semibold
-              uppercase
-              tracking-[0.2em]
-              text-accent
-            ">
-              Research Coverage
-            </p>
 
-            <h2 className="
-              text-lg sm:text-xl lg:text-2xl
-              font-semibold
-              text-foreground
-            ">
-              Protocols Secured
-            </h2>
+           <h2 className="
+    font-hacker
+    text-lg sm:text-xl lg:text-2xl
+    font-semibold
+    tracking-normal
+    text-foreground
+  ">
+    PROTOCOLS SECURED
+  </h2>
           </div>
 
         </div>
@@ -643,33 +636,16 @@ export default async function Home() {
         ">
 
           <div>
-            <p className="
-              mb-2
-              text-[9px] sm:text-[10px]
-              font-semibold
-              uppercase
-              tracking-[0.2em]
-              text-accent
-            ">
-              Latest Findings
-            </p>
+         <h2 className="
+    font-hacker
+    text-lg sm:text-xl lg:text-2xl
+    font-semibold
+    tracking-normal
+    text-foreground
+  ">
+    LATEST FINDINGS
+  </h2>
           </div>
-
-          <Link
-            href="/findings"
-            className="
-              inline-flex items-center gap-2
-              text-xs sm:text-sm
-              font-semibold
-              text-accent
-              transition-all duration-200
-              hover:gap-3
-              hover:text-accent-hover
-            "
-          >
-            All Findings
-            <ArrowRightIcon className="h-4 w-4" />
-          </Link>
 
         </div>
 
