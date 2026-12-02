@@ -286,7 +286,7 @@ export default async function ContestDetail({
                         tracking-[0.17em]
                         text-muted
                       ">
-                        Protocol
+                        Contest Rank
                       </p>
 
                       <h3 className="
