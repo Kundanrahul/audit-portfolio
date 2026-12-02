@@ -73,10 +73,11 @@
   --color-slate-700: #292E35;
 
   /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-hacker: var(--font-hacker);
-  --font-heading: 'Orbitron', sans-serif;
+/* Fonts */
+--font-sans: var(--font-inter);
+--font-mono: var(--font-hacker);
+--font-hacker: var(--font-hacker);
+--font-heading: var(--font-inter);
 }
 
 /* ========================= */
@@ -91,17 +92,11 @@ body {
   background: var(--app-background);
   background-color: var(--background);
   color: var(--foreground);
-
-  font-family:
-    var(--font-hacker),
-    var(--font-sans),
-    Arial,
-    Helvetica,
-    sans-serif;
-
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
 }
 
 /* Text selection */
@@ -357,4 +352,42 @@ body {
 .bg-app {
   background: var(--app-background);
   background-color: var(--background);
+}
+/* ========================= */
+/* SHARED TYPOGRAPHY         */
+/* ========================= */
+
+.page-kicker {
+  font-family: var(--font-hacker), monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.page-title {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: var(--foreground);
+}
+
+.page-description {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.section-title {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
 }
