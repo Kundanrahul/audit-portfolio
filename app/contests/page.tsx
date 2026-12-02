@@ -21,50 +21,53 @@ export default async function ContestsPage() {
       animate-fadeIn
     ">
 
-      {/* PAGE HEADER */}
+      {/* PAGE HEADER — BOXED DESIGN */}
 
       <section className="mb-10 sm:mb-12">
 
-        <div className="flex flex-col items-center text-center">
-
-          <span className="
-            mb-3
-            text-[10px] sm:text-xs
-            font-semibold
-            uppercase
-            tracking-[0.24em]
-            text-accent
-          ">
-            Security Research Archive
-          </span>
-
-          <h1 className="
-            text-2xl sm:text-3xl lg:text-4xl
-            font-bold
-            tracking-wide
-            text-foreground
-          ">
-            Contests
-          </h1>
-
+        <div className="flex justify-center">
           <div className="
-            mt-4
-            h-[2px] w-12
-            rounded-full
-            bg-accent
-          " />
-
-          <p className="
-            mt-5
-            max-w-xl
-            text-sm sm:text-base
-            leading-relaxed
-            text-muted
+            relative
+            w-full sm:w-auto
+            px-6 sm:px-8
+            py-4
+            rounded-xl
+            border border-surface-border
+            bg-surface/70
+            shadow-lg shadow-black/10
+            backdrop-blur-sm
           ">
-            Explore security contests, protocols reviewed, and reported
-            vulnerabilities across different audit platforms.
-          </p>
+            <div className="
+              absolute inset-0
+              rounded-xl
+              bg-accent/5
+              blur-xl
+              pointer-events-none
+            " />
 
+            <h1 className="
+              relative
+              font-hacker
+              text-lg sm:text-xl lg:text-2xl
+              font-semibold
+              tracking-normal
+              text-accent
+              text-center
+            ">
+              CONTESTS
+            </h1>
+
+            <p className="
+              relative
+              mt-2
+              text-muted
+              text-[9px] sm:text-xs
+              text-center
+              tracking-[0.15em]
+            ">
+              SECURITY CONTESTS & AUDIT RESEARCH
+            </p>
+          </div>
         </div>
 
       </section>
