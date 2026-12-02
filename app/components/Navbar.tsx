@@ -1,8 +1,10 @@
+
 "use client"
 
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import {
   HomeIcon,
   DocumentTextIcon,
@@ -12,100 +14,293 @@ import {
 } from "@heroicons/react/24/outline"
 import roxAvatar from "../assets/rox.jpeg"
 
+const navItems = [
+  {
+    name: "Home",
+    href: "/",
+    icon: HomeIcon,
+  },
+  {
+    name: "Findings",
+    href: "/findings",
+    icon: DocumentTextIcon,
+  },
+  {
+    name: "Contests",
+    href: "/contests",
+    icon: TrophyIcon,
+  },
+]
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/"
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
 
   return (
-    <div className="relative">
-      {/* Header bar only */}
-      <header className="fixed md:sticky top-0 z-50 w-full bg-slate-900 border-b border-slate-800">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          {/* Left nav: brand */}
-    <Link
-      href="/"
-      className="flex items-center gap-2 
-             px-2 py-1 text-sm 
-             sm:px-3 sm:py-2 sm:text-base 
-             lg:px-4 lg:py-2 lg:text-lg
-             font-semibold tracking-wide text-slate-200 
-             border border-slate-600 rounded-md bg-slate-800 
-             hover:bg-slate-700 hover:text-capri hover:scale-105 transition-transform"
-      >
-<Image
-  src={roxAvatar}
-  alt="rox_k avatar"
-  width={32}
-  height={32}
-  className="w-7 h-7 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full object-cover shrink-0"
-/>
-      0xrox
-    </Link>
+    <div className="relative z-50">
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex gap-4">
-            <Link href="/" className="flex items-center gap-1 px-4 py-2 text-sm font-semibold uppercase text-slate-200 hover:text-capri hover:scale-105 transition-transform">
-              <HomeIcon className="w-5 h-5" /> Home
-            </Link>
-            <Link href="/findings" className="flex items-center gap-1 px-4 py-2 text-sm font-semibold uppercase text-slate-200 hover:text-capri hover:scale-105 transition-transform">
-              <DocumentTextIcon className="w-5 h-5" /> Findings
-            </Link>
-            <Link href="/contests" className="flex items-center gap-1 px-4 py-2 text-sm font-semibold uppercase text-slate-200 hover:text-capri hover:scale-105 transition-transform">
-              <TrophyIcon className="w-5 h-5" /> Contests
-            </Link>
+      {/* NAVBAR */}
+
+      <header className="
+        fixed md:sticky
+        top-0 left-0
+        z-50
+        w-full
+        border-b border-surface-border/80
+        bg-[#101113]/85
+        backdrop-blur-xl
+        shadow-lg shadow-black/10
+      ">
+
+        <nav className="
+          mx-auto
+          flex
+          max-w-6xl
+          items-center
+          justify-between
+          px-4 sm:px-6
+          py-3 sm:py-3.5
+        ">
+
+          {/* BRAND */}
+
+          <Link
+            href="/"
+            onClick={() => setIsOpen(false)}
+            className="
+              group
+              flex items-center gap-2.5
+              rounded-xl
+              border border-surface-border
+              bg-surface/80
+              px-3 py-2
+              transition-all duration-300
+              hover:border-accent/50
+              hover:bg-surface-card
+              hover:shadow-lg hover:shadow-accent/5
+            "
+          >
+            <div className="
+              relative
+              w-8 h-8 sm:w-9 sm:h-9
+              shrink-0
+              overflow-hidden
+              rounded-full
+              border border-accent/30
+              transition-all duration-300
+              group-hover:border-accent/70
+              group-hover:scale-105
+            ">
+              <Image
+                src={roxAvatar}
+                alt="0xROX avatar"
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
+            </div>
+
+            <span className="
+              text-sm sm:text-base
+              font-bold
+              tracking-wide
+              text-foreground
+              transition-colors duration-300
+              group-hover:text-accent
+            ">
+              0x<span className="text-accent">rox</span>
+            </span>
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+
+          <div className="hidden md:flex items-center gap-1">
+
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              const Icon = item.icon
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`
+                    group relative
+                    flex items-center gap-2
+                    px-4 py-2.5
+                    rounded-lg
+                    text-xs font-semibold
+                    uppercase tracking-wider
+                    transition-all duration-300
+                    ${
+                      active
+                        ? "bg-accent/10 text-accent"
+                        : "text-muted hover:bg-surface hover:text-accent"
+                    }
+                  `}
+                >
+                  <Icon className={`
+                    w-[18px] h-[18px]
+                    transition-transform duration-300
+                    group-hover:scale-110
+                  `} />
+
+                  {item.name}
+
+                  {/* Active indicator */}
+
+                  <span className={`
+                    absolute bottom-0 left-4 right-4
+                    h-[2px] rounded-full
+                    bg-accent
+                    transition-all duration-300
+                    ${
+                      active
+                        ? "opacity-100 scale-x-100"
+                        : "opacity-0 scale-x-50 group-hover:opacity-60 group-hover:scale-x-100"
+                    }
+                  `} />
+
+                </Link>
+              )
+            })}
+
           </div>
 
-          {/* Mobile menu button */}
+          {/* MOBILE MENU BUTTON */}
+
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-slate-200 hover:text-capri transition"
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className="
+              md:hidden
+              flex items-center justify-center
+              w-10 h-10
+              rounded-xl
+              border border-surface-border
+              bg-surface
+              text-foreground
+              transition-all duration-200
+              hover:border-accent/50
+              hover:text-accent
+              active:scale-95
+            "
           >
-            {isOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
+            {isOpen ? (
+              <XMarkIcon className="w-5 h-5" />
+            ) : (
+              <Bars3Icon className="w-5 h-5" />
+            )}
           </button>
+
         </nav>
       </header>
 
-      {/* Spacer */}
-      <div className="h-16 md:h-0"></div>
+      {/* FIXED HEADER SPACER */}
 
-      {/* Mobile dropdown ->horizontal bar */}
+      <div className="h-[62px] md:h-0" />
+
+      {/* MOBILE NAVIGATION */}
+
       <div
-        className={`md:hidden fixed top-16 left-0 w-full bg-slate-900 border-b border-slate-800 flex justify-around z-40 transition-all duration-300 ease-in-out ${
-          isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-4 pointer-events-none"
-        }`}
+        id="mobile-navigation"
+        aria-hidden={!isOpen}
+        className={`
+          md:hidden
+          fixed top-[62px] left-0
+          z-40
+          w-full
+          border-b border-surface-border
+          bg-[#101113]/95
+          backdrop-blur-xl
+          shadow-2xl shadow-black/30
+          transition-all duration-300 ease-out
+          ${
+            isOpen
+              ? "opacity-100 translate-y-0 visible pointer-events-auto"
+              : "opacity-0 -translate-y-3 invisible pointer-events-none"
+          }
+        `}
       >
-        <Link
-          href="/"
-          onClick={() => setIsOpen(false)}
-          className="flex items-center justify-center p-4 text-slate-200 hover:text-capri transition"
-        >
-          <HomeIcon className="w-7 h-7" />
-        </Link>
-        <Link
-          href="/findings"
-          onClick={() => setIsOpen(false)}
-          className="flex items-center justify-center p-4 text-slate-200 hover:text-capri transition"
-        >
-          <DocumentTextIcon className="w-7 h-7" />
-        </Link>
-        <Link
-          href="/contests"
-          onClick={() => setIsOpen(false)}
-          className="flex items-center justify-center p-4 text-slate-200 hover:text-capri transition"
-        >
-          <TrophyIcon className="w-7 h-7" />
-        </Link>
+
+        <div className="max-w-6xl mx-auto px-4 py-4">
+
+          <p className="
+            mb-3 px-2
+            text-[9px]
+            font-semibold
+            tracking-[0.2em]
+            uppercase
+            text-muted
+          ">
+            Navigation
+          </p>
+
+          <div className="flex flex-col gap-2">
+
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              const Icon = item.icon
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  tabIndex={isOpen ? 0 : -1}
+                  className={`
+                    flex items-center justify-between
+                    px-4 py-3.5
+                    rounded-xl
+                    border
+                    transition-all duration-200
+                    ${
+                      active
+                        ? "border-accent/30 bg-accent/10 text-accent"
+                        : "border-transparent bg-surface/60 text-foreground/80 hover:border-surface-border hover:bg-surface-card hover:text-accent"
+                    }
+                  `}
+                >
+
+                  <span className="flex items-center gap-3">
+
+                    <Icon className="w-5 h-5" />
+
+                    <span className="text-sm font-semibold tracking-wide">
+                      {item.name}
+                    </span>
+
+                  </span>
+
+                  {active && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(85,185,213,0.5)]" />
+                  )}
+
+                </Link>
+              )
+            })}
+
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-surface-border/70">
+            <p className="text-[10px] text-muted text-center tracking-wide">
+              0xROX · WEB3 SECURITY RESEARCH
+            </p>
+          </div>
+
+        </div>
       </div>
+
     </div>
   )
 }
-
-
-
-
-
-
-
-
-
