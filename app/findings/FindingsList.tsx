@@ -7,15 +7,8 @@ export default function FindingsList({ findings }: { findings: any[] }) {
   const [visibleCount, setVisibleCount] = useState(10)
   const [severityFilter, setSeverityFilter] = useState("All")
 
-  // Treat Info and Informational as the same severity.
   const normalizeSeverity = (severity?: string) => {
-    const value = severity?.trim().toLowerCase() || ""
-
-    if (value === "info" || value === "informational") {
-      return "informational"
-    }
-
-    return value
+    return severity?.trim().toLowerCase() || ""
   }
 
   const filteredFindings =
@@ -32,9 +25,6 @@ export default function FindingsList({ findings }: { findings: any[] }) {
 
   const getSeverityStyle = (severity?: string) => {
     switch (normalizeSeverity(severity)) {
-      case "critical":
-        return "bg-red-500/10 text-red-400 border-red-500/20"
-
       case "high":
         return "bg-rose-500/10 text-rose-400 border-rose-500/20"
 
@@ -43,9 +33,6 @@ export default function FindingsList({ findings }: { findings: any[] }) {
 
       case "low":
         return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-
-      case "informational":
-        return "bg-slate-500/10 text-slate-300 border-slate-500/20"
 
       default:
         return "bg-slate-500/10 text-slate-300 border-slate-500/20"
@@ -172,11 +159,9 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   "
                 >
                   <option value="All">All severities</option>
-                  <option value="Critical">Critical</option>
                   <option value="High">High</option>
                   <option value="Medium">Medium</option>
                   <option value="Low">Low</option>
-                  <option value="Informational">Informational</option>
                 </select>
 
                 <div className="
