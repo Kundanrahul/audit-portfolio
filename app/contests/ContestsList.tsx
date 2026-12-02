@@ -148,7 +148,7 @@ export default function ContestsList({
                   tracking-[0.16em]
                   text-muted
                 ">
-                  Protocols
+                  Contest Rank
                 </h3>
 
                 {protocols.length > 0 ? (
