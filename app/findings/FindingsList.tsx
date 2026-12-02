@@ -70,23 +70,52 @@ export default function FindingsList({ findings }: { findings: any[] }) {
     <main className="w-full min-h-screen bg-transparent text-foreground px-4 sm:px-6 py-10 sm:py-14 animate-fadeIn">
       <div className="max-w-6xl mx-auto">
 
-        {/* HEADING — MATCHES HOMEPAGE LATEST FINDINGS */}
+  {/* HEADING — BOXED DESIGN */}
 
-        <div className="mb-9 sm:mb-12 text-center">
-          <h1 className="
-            font-hacker
-            text-lg sm:text-xl lg:text-2xl
-            font-semibold
-            tracking-normal
-            text-accent
-          ">
-            FINDINGS
-          </h1>
+<div className="flex justify-center mb-9 sm:mb-12">
+  <div className="
+    relative
+    w-full sm:w-auto
+    px-6 sm:px-8
+    py-4
+    rounded-xl
+    border border-surface-border
+    bg-surface/70
+    shadow-lg shadow-black/10
+    backdrop-blur-sm
+  ">
+    <div className="
+      absolute inset-0
+      rounded-xl
+      bg-accent/5
+      blur-xl
+      pointer-events-none
+    " />
 
-          <p className="mt-3 text-[10px] sm:text-xs text-muted tracking-[0.12em]">
-            SECURITY RESEARCH & VULNERABILITY DISCLOSURES
-          </p>
-        </div>
+    <h1 className="
+      relative
+      font-hacker
+      text-lg sm:text-xl lg:text-2xl
+      font-semibold
+      tracking-normal
+      text-accent
+      text-center
+    ">
+      FINDINGS
+    </h1>
+
+    <p className="
+      relative
+      mt-2
+      text-muted
+      text-[9px] sm:text-xs
+      text-center
+      tracking-[0.15em]
+    ">
+      SECURITY RESEARCH & VULNERABILITY DISCLOSURES
+    </p>
+  </div>
+</div>
 
         {/* FILTER AND COUNT */}
 
