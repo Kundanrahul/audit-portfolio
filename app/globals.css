@@ -9,6 +9,8 @@
 /* ========================= */
 
 :root {
+  color-scheme: dark;
+
   /* Main colors */
   --background: #101113;
   --foreground: #F0F1F3;
@@ -20,10 +22,31 @@
 
   /* Typography */
   --muted: #9299A3;
+  --muted-light: #B0BAC6;
 
   /* Accent */
   --accent: #55B9D5;
   --accent-hover: #76D1E8;
+  --accent-subtle: rgba(85, 185, 213, 0.08);
+  --accent-glow: rgba(85, 185, 213, 0.055);
+
+  /* Background gradient */
+  --app-background:
+    radial-gradient(
+      ellipse 65% 45% at 50% 18%,
+      var(--accent-glow) 0%,
+      transparent 75%
+    ),
+    var(--background);
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.28);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
@@ -60,10 +83,68 @@
 /* BASE                      */
 /* ========================= */
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
+  background: var(--app-background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-hacker), var(--font-sans), Arial, Helvetica, sans-serif;
+
+  font-family:
+    var(--font-hacker),
+    var(--font-sans),
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(85, 185, 213, 0.25);
+  color: #FFFFFF;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ========================= */
+/* CUSTOM SCROLLBAR          */
+/* ========================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #353B43 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #353B43;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background var(--transition-normal);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #515D69;
+  background-clip: padding-box;
 }
 
 /* ========================= */
@@ -79,8 +160,6 @@ body {
 .scroll-track {
   display: flex;
   width: max-content;
-
-  /* No gap here — critical for perfect loop */
   gap: 0;
 
   animation: scrollMove 18s linear infinite;
@@ -112,6 +191,7 @@ body {
   from {
     transform: translate3d(0, 0, 0);
   }
+
   to {
     transform: translate3d(-50%, 0, 0);
   }
@@ -126,18 +206,22 @@ body {
   min-width: 120px;
   text-align: center;
   opacity: 0.9;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    opacity var(--transition-smooth);
 }
 
 .protocol-logo {
-  transition: transform 0.35s ease;
+  transition: transform var(--transition-smooth);
 }
 
 /* Hover state */
 .protocol-card:hover {
   opacity: 1;
   transform: translateY(-6px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-hover);
 }
 
 .protocol-card:hover .protocol-logo {
@@ -161,7 +245,7 @@ body {
   display: block;
   margin-top: 6px;
   font-size: 12px;
-  color: #B0BAC6;
+  color: var(--muted-light);
   line-height: 1.2;
 }
 
@@ -248,9 +332,21 @@ body {
 /* ========================= */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-float,
+  .animate-fadeIn,
+  .animate-pulse,
   .scroll-track {
-    animation: none;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -259,5 +355,6 @@ body {
 /* ========================= */
 
 .bg-app {
-  background: var(--background);
+  background: var(--app-background);
+  background-color: var(--background);
 }
