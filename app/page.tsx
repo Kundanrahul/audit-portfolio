@@ -295,7 +295,7 @@ export default async function Home() {
             </Link>
 
             <a
-              href="mailto:rahulkundan60@gmail.com?subject=Opportunities%20with%20rox_k%20(DeFi%20Audit%20or%20Job)&body=Hello%20rox_k,%0D%0A%0D%0AI%20would%20like%20to%20discuss%20an%20opportunity%20with%20you%20regarding%20a%20DeFi%20audit%20or%20a%20potential%20job%20role.%0D%0A%0D%0AThanks!"
+              href="mailto:rahulkundan60@gmail.com?subject=An%20Opportunity%20for%200xrox&body=Hey%200xrox,"
               className="
                 inline-flex
                 min-h-12
@@ -319,7 +319,7 @@ export default async function Home() {
                 focus-visible:ring-accent
               "
             >
-              Hire Me
+              Reach Out
               <ArrowUpRightIcon className="h-4 w-4" />
             </a>
 
