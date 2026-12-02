@@ -551,7 +551,7 @@ export default async function Home() {
     font-hacker
     text-lg sm:text-xl lg:text-2xl
     font-semibold
-    tracking-[0.2em]
+    tracking-normal
     text-accent
   ">
     PROTOCOLS SECURED
@@ -640,7 +640,7 @@ export default async function Home() {
     font-hacker
     text-lg sm:text-xl lg:text-2xl
     font-semibold
-    tracking-[0.2em]
+    tracking-normal
     text-accent
   ">
     LATEST FINDINGS
