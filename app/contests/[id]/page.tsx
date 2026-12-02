@@ -212,26 +212,27 @@ export default async function ContestDetail({
 
         <div className="mb-6 flex items-center justify-between gap-4">
 
-          <div className="space-y-2">
-            <h2 className="
-              text-[1.65rem]
-              font-semibold
-              leading-tight
-              tracking-[-0.035em]
-              text-foreground
-            ">
-              Audit Findings
-            </h2>
+   <div className="space-y-3">
+  <h2 className="
+    font-hacker
+    text-lg sm:text-xl lg:text-2xl
+    font-semibold
+    tracking-normal
+    text-accent
+  ">
+    AUDIT FINDINGS
+  </h2>
 
-            <p className="
-              text-sm
-              leading-6
-              tracking-[0.005em]
-              text-muted
-            ">
-              Reported vulnerabilities organized by protocol.
-            </p>
-          </div>
+  <p className="
+    text-[10px] sm:text-xs
+    leading-relaxed
+    tracking-[0.12em]
+    uppercase
+    text-muted
+  ">
+    Reported vulnerabilities organized by protocol.
+  </p>
+</div>
 
         </div>
 
