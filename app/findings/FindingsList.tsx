@@ -5,7 +5,7 @@ import { useState } from "react"
 
 export default function FindingsList({ findings }: { findings: any[] }) {
   const [visibleCount, setVisibleCount] = useState(10)
-  const [severityFilter, setSeverityFilter] = useState<string>("All")
+  const [severityFilter, setSeverityFilter] = useState("All")
 
   const filteredFindings =
     severityFilter === "All"
@@ -38,150 +38,313 @@ export default function FindingsList({ findings }: { findings: any[] }) {
     }
   }
 
-  return (
-    <main className="w-full min-h-screen bg-transparent text-foreground font-hacker px-4 sm:px-6 py-12 sm:py-16 animate-fadeIn">
+  const formatDate = (date: string) => {
+    if (!date) return "-"
 
+    const parsedDate = new Date(date)
+
+    return Number.isNaN(parsedDate.getTime())
+      ? "-"
+      : parsedDate.toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        })
+  }
+
+  return (
+    <main className="w-full min-h-screen bg-transparent text-foreground font-hacker px-4 sm:px-6 py-10 sm:py-14 animate-fadeIn">
       <div className="max-w-6xl mx-auto">
 
-        {/* ========================= */}
-        {/* HEADING                   */}
-        {/* ========================= */}
+        {/* HEADING */}
 
-        <div className="w-full flex justify-center mb-10 sm:mb-12">
-          <div className="relative px-8 py-4 rounded-xl border border-surface-border bg-surface/70 shadow-lg shadow-black/10 backdrop-blur-sm">
-
+        <div className="flex justify-center mb-9 sm:mb-12">
+          <div className="relative w-full sm:w-auto px-6 sm:px-8 py-4 rounded-xl border border-surface-border bg-surface/70 shadow-lg shadow-black/10 backdrop-blur-sm">
             <div className="absolute inset-0 rounded-xl bg-accent/5 blur-xl pointer-events-none" />
 
             <h1 className="relative text-2xl sm:text-3xl font-bold text-accent text-center tracking-wide">
               Findings
             </h1>
 
-            <p className="relative text-muted text-[10px] sm:text-xs text-center mt-2 tracking-wider">
+            <p className="relative text-muted text-[9px] sm:text-xs text-center mt-2 tracking-[0.15em]">
               SECURITY RESEARCH & VULNERABILITY DISCLOSURES
             </p>
-
           </div>
         </div>
 
-        {/* ========================= */}
-        {/* FILTER & COUNT            */}
-        {/* ========================= */}
+        {/* FILTER AND COUNT */}
 
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
 
-          <div className="flex items-center gap-3">
-
+          <div className="w-full sm:w-auto">
             <label
               htmlFor="severity"
-              className="text-xs sm:text-sm font-semibold text-muted"
+              className="block text-xs font-semibold text-muted mb-2 tracking-wide"
             >
-              Filter by severity
+              FILTER BY SEVERITY
             </label>
 
-            <select
-              id="severity"
-              value={severityFilter}
-              onChange={(e) => {
-                setSeverityFilter(e.target.value)
-                setVisibleCount(10)
-              }}
+            <div className="relative w-full sm:w-56">
+              <select
+                id="severity"
+                value={severityFilter}
+                onChange={(e) => {
+                  setSeverityFilter(e.target.value)
+                  setVisibleCount(10)
+                }}
+                className="
+                  appearance-none
+                  w-full
+                  bg-surface
+                  text-foreground
+                  text-sm
+                  px-4 py-3
+                  pr-11
+                  rounded-xl
+                  border border-surface-border
+                  shadow-sm
+                  hover:border-accent/60
+                  hover:bg-surface-card
+                  focus:outline-none
+                  focus:border-accent
+                  focus:ring-2 focus:ring-accent/20
+                  transition-all duration-200
+                  cursor-pointer
+                "
+              >
+                <option value="All">All severities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+                <option value="Informational">Informational</option>
+              </select>
+
+              <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-muted">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between sm:justify-end gap-3 text-xs sm:text-sm text-muted border-t sm:border-0 border-surface-border pt-3 sm:pt-0">
+            <span>Research entries</span>
+
+            <span className="px-3 py-1.5 rounded-lg bg-surface border border-surface-border text-foreground tabular-nums">
+              <span className="font-semibold">{visibleFindings.length}</span>
+              <span className="text-muted mx-1">/</span>
+              {filteredFindings.length}
+            </span>
+          </div>
+        </div>
+
+        {/* MOBILE FINDING CARDS */}
+
+        <div className="grid grid-cols-1 gap-4 md:hidden">
+
+          {visibleFindings.map((f: any, index: number) => (
+            <article
+              key={f._id}
               className="
-                bg-surface
-                text-foreground
-                text-xs sm:text-sm
-                px-3 py-2
-                rounded-lg
+                group relative overflow-hidden
+                rounded-2xl
                 border border-surface-border
-                hover:border-accent/50
-                focus:outline-none
-                focus:ring-2 focus:ring-accent/30
-                focus:border-accent
+                bg-surface/80
+                shadow-lg shadow-black/10
                 transition-all duration-300
-                cursor-pointer
+                hover:border-accent/40
+                hover:bg-surface-card
+                active:scale-[0.99]
               "
             >
-              <option value="All">All severities</option>
-              <option value="Critical">Critical</option>
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-              <option value="Informational">Informational</option>
-            </select>
+              {/* Subtle top accent */}
 
-          </div>
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
-          <div className="text-xs sm:text-sm text-muted">
-            Showing{" "}
-            <span className="text-foreground font-semibold">
-              {visibleFindings.length}
-            </span>{" "}
-            of{" "}
-            <span className="text-foreground font-semibold">
-              {filteredFindings.length}
-            </span>{" "}
-            findings
-          </div>
+              <div className="p-4 sm:p-5">
+
+                {/* Severity and date */}
+
+                <div className="flex items-center justify-between gap-3 mb-4">
+
+                  <span
+                    className={`
+                      inline-flex items-center gap-2
+                      px-3 py-1.5
+                      rounded-lg border
+                      text-[10px] font-bold
+                      uppercase tracking-wider
+                      ${getSeverityStyle(f.severity)}
+                    `}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                    {f.severity || "Unknown"}
+                  </span>
+
+                  <span className="text-[11px] text-muted tabular-nums whitespace-nowrap">
+                    {formatDate(f.date)}
+                  </span>
+
+                </div>
+
+                {/* Finding title */}
+
+                <h2 className="
+                  text-[15px] sm:text-base
+                  font-semibold
+                  text-foreground
+                  leading-relaxed
+                  tracking-tight
+                  group-hover:text-accent
+                  transition-colors duration-300
+                  break-words
+                ">
+                  {f.title}
+                </h2>
+
+                {/* Metadata */}
+
+                <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-surface-border/80">
+
+                  <div className="min-w-0">
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-muted mb-1.5">
+                      Platform
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-foreground/90 font-medium truncate">
+                      {f.platform || "-"}
+                    </p>
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-[9px] uppercase tracking-[0.15em] text-muted mb-1.5">
+                      Protocol
+                    </p>
+
+                    <p className="text-xs sm:text-sm text-foreground/90 font-medium truncate">
+                      {f.protocol || "-"}
+                    </p>
+                  </div>
+
+                </div>
+
+                {/* Actions */}
+
+                <div className="flex items-center gap-3 mt-5 pt-4 border-t border-surface-border/80">
+
+                  {f.contestLink ? (
+                    <a
+                      href={f.contestLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        flex-1 flex items-center justify-center gap-2
+                        rounded-lg
+                        border border-surface-border
+                        bg-background/50
+                        px-3 py-3
+                        text-xs font-semibold
+                        text-foreground/80
+                        hover:text-accent
+                        hover:border-accent/50
+                        hover:bg-accent/5
+                        active:scale-[0.98]
+                        transition-all duration-200
+                      "
+                    >
+                      Contest
+                      <span className="text-accent">↗</span>
+                    </a>
+                  ) : (
+                    <div className="flex-1 rounded-lg border border-surface-border/50 bg-background/30 px-3 py-3 text-center text-xs text-muted/50">
+                      No contest link
+                    </div>
+                  )}
+
+                  {f.pocLink ? (
+                    <a
+                      href={f.pocLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        flex-1 flex items-center justify-center gap-2
+                        rounded-lg
+                        border border-accent/30
+                        bg-accent/10
+                        px-3 py-3
+                        text-xs font-semibold
+                        text-accent
+                        hover:bg-accent/15
+                        hover:border-accent/60
+                        active:scale-[0.98]
+                        transition-all duration-200
+                      "
+                    >
+                      View Report
+                      <span>↗</span>
+                    </a>
+                  ) : (
+                    <div className="flex-1 rounded-lg border border-surface-border/50 bg-background/30 px-3 py-3 text-center text-xs text-muted/50">
+                      No report link
+                    </div>
+                  )}
+
+                </div>
+
+              </div>
+            </article>
+          ))}
 
         </div>
 
-        {/* ========================= */}
-        {/* FINDINGS TABLE            */}
-        {/* ========================= */}
+        {/* DESKTOP / TABLET FINDINGS TABLE */}
 
         <div className="
-          w-full
-          overflow-x-auto
+          hidden md:block
+          w-full overflow-x-auto
           rounded-xl
           border border-surface-border
           bg-surface/50
           shadow-xl shadow-black/10
           backdrop-blur-sm
-          scroll-smooth
-          [touch-action:pan-x_pan-y]
         ">
 
           <table className="w-full min-w-[900px] text-left border-collapse">
 
-            {/* Table header */}
             <thead>
               <tr className="bg-surface border-b border-surface-border">
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Severity
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Issue
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Platform
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Protocol
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Contest
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Report
-                </th>
-
-                <th className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap">
-                  Date
-                </th>
-
+                {[
+                  "Severity",
+                  "Issue",
+                  "Platform",
+                  "Protocol",
+                  "Contest",
+                  "Report",
+                  "Date",
+                ].map((heading) => (
+                  <th
+                    key={heading}
+                    className="px-6 py-5 text-xs font-semibold uppercase tracking-wider text-muted whitespace-nowrap"
+                  >
+                    {heading}
+                  </th>
+                ))}
               </tr>
             </thead>
 
-            {/* Table body */}
             <tbody className="divide-y divide-surface-border/70">
 
               {visibleFindings.map((f: any) => (
-
                 <tr
                   key={f._id}
                   className="
@@ -191,30 +354,23 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   "
                 >
 
-                  {/* Severity */}
                   <td className="px-6 py-5 whitespace-nowrap">
-
-                    <span className={`
-                      inline-flex items-center
-                      px-3 py-1.5
-                      rounded-md
-                      border
-                      text-[11px]
-                      font-semibold
-                      tracking-wide
-                      ${getSeverityStyle(f.severity)}
-                    `}>
+                    <span
+                      className={`
+                        inline-flex items-center
+                        px-3 py-1.5
+                        rounded-md border
+                        text-[11px] font-semibold tracking-wide
+                        ${getSeverityStyle(f.severity)}
+                      `}
+                    >
                       {f.severity}
                     </span>
-
                   </td>
 
-                  {/* Issue */}
                   <td className="px-6 py-5 min-w-[280px] max-w-[380px]">
-
                     <span className="
-                      text-sm
-                      font-medium
+                      text-sm font-medium
                       text-foreground
                       leading-relaxed
                       group-hover:text-accent
@@ -222,125 +378,101 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                     ">
                       {f.title}
                     </span>
-
                   </td>
 
-                  {/* Platform */}
                   <td className="px-6 py-5 whitespace-nowrap">
                     <span className="text-sm text-muted">
                       {f.platform || "-"}
                     </span>
                   </td>
 
-                  {/* Protocol */}
                   <td className="px-6 py-5 whitespace-nowrap">
                     <span className="text-sm text-foreground/80">
                       {f.protocol || "-"}
                     </span>
                   </td>
 
-                  {/* Contest */}
                   <td className="px-6 py-5 whitespace-nowrap">
-
                     {f.contestLink ? (
                       <a
                         href={f.contestLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="
-                          inline-flex items-center gap-1.5
-                          text-sm font-medium
-                          text-accent
-                          hover:text-accent-hover
-                          transition-colors duration-200
-                        "
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-200"
                       >
-                        Contest
-                        <span className="text-xs opacity-70">↗</span>
+                        Contest <span className="text-xs opacity-70">↗</span>
                       </a>
                     ) : (
                       <span className="text-muted/50">—</span>
                     )}
-
                   </td>
 
-                  {/* Report */}
                   <td className="px-6 py-5 whitespace-nowrap">
-
                     {f.pocLink ? (
                       <a
                         href={f.pocLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="
-                          inline-flex items-center gap-1.5
-                          text-sm font-medium
-                          text-accent
-                          hover:text-accent-hover
-                          transition-colors duration-200
-                        "
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-200"
                       >
-                        Report
-                        <span className="text-xs opacity-70">↗</span>
+                        Report <span className="text-xs opacity-70">↗</span>
                       </a>
                     ) : (
                       <span className="text-muted/50">—</span>
                     )}
-
                   </td>
 
-                  {/* Date */}
                   <td className="px-6 py-5 whitespace-nowrap">
-
                     <span className="text-sm text-muted tabular-nums">
-                      {f.date ? new Date(f.date).toLocaleDateString() : "-"}
+                      {formatDate(f.date)}
                     </span>
-
                   </td>
 
                 </tr>
-
               ))}
 
-              {/* Empty state */}
-              {visibleFindings.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={7}
-                    className="px-6 py-16 text-center"
-                  >
-                    <p className="text-muted text-sm">
-                      No findings found for this severity.
-                    </p>
-                  </td>
-                </tr>
-              )}
-
             </tbody>
-
           </table>
-
         </div>
 
-        {/* ========================= */}
-        {/* PAGINATION BUTTONS        */}
-        {/* ========================= */}
+        {/* EMPTY STATE */}
+
+        {visibleFindings.length === 0 && (
+          <div className="
+            rounded-2xl
+            border border-surface-border
+            bg-surface/60
+            px-5 py-16
+            text-center
+          ">
+            <div className="text-2xl mb-3 text-muted/60">⌕</div>
+
+            <h3 className="text-sm font-semibold text-foreground mb-1">
+              No findings found
+            </h3>
+
+            <p className="text-xs text-muted">
+              Try selecting another severity filter.
+            </p>
+          </div>
+        )}
+
+        {/* PAGINATION */}
 
         {(hasMore || visibleCount > 10) && (
-
-          <div className="flex justify-center items-center gap-4 sm:gap-6 mt-10">
+          <div className="flex justify-center items-center gap-3 sm:gap-6 mt-8 sm:mt-10">
 
             {hasMore && (
               <button
                 onClick={() => setVisibleCount((prev) => prev + 10)}
                 className="
+                  flex-1 sm:flex-none
                   px-6 py-3
-                  rounded-lg
+                  rounded-xl
                   bg-accent
                   text-[#101113]
-                  text-sm
-                  font-semibold
-                  tracking-wide
+                  text-xs sm:text-sm
+                  font-bold tracking-wide
                   shadow-lg shadow-accent/10
                   hover:bg-accent-hover
                   hover:shadow-accent/20
@@ -357,12 +489,13 @@ export default function FindingsList({ findings }: { findings: any[] }) {
               <button
                 onClick={() => setVisibleCount(10)}
                 className="
+                  flex-1 sm:flex-none
                   px-6 py-3
-                  rounded-lg
+                  rounded-xl
                   border border-surface-border
                   bg-surface
                   text-foreground
-                  text-sm
+                  text-xs sm:text-sm
                   font-semibold
                   hover:border-accent/60
                   hover:text-accent
@@ -376,11 +509,9 @@ export default function FindingsList({ findings }: { findings: any[] }) {
             )}
 
           </div>
-
         )}
 
       </div>
-
     </main>
   )
 }
