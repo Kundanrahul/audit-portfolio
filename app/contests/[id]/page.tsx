@@ -117,20 +117,6 @@ export default async function ContestDetail({
               Security Contest
             </span>
 
-            <span className="
-              rounded-full
-              border border-surface-border
-              bg-background/60
-              px-3 py-1
-              text-[10px]
-              font-medium
-              uppercase
-              tracking-wider
-              text-muted
-            ">
-              {protocols.length} {protocols.length === 1 ? "Protocol" : "Protocols"}
-            </span>
-
           </div>
 
           <h1 className="
