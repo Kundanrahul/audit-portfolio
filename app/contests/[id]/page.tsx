@@ -226,12 +226,23 @@ export default async function ContestDetail({
 
         <div className="mb-6 flex items-center justify-between gap-4">
 
-          <div>
-            <h2 className="text-lg sm:text-xl font-semibold text-foreground">
+          <div className="space-y-2">
+            <h2 className="
+              text-[1.65rem]
+              font-semibold
+              leading-tight
+              tracking-[-0.035em]
+              text-foreground
+            ">
               Audit Findings
             </h2>
 
-            <p className="mt-1 text-xs sm:text-sm text-muted">
+            <p className="
+              text-sm
+              leading-6
+              tracking-[0.005em]
+              text-muted
+            ">
               Reported vulnerabilities organized by protocol.
             </p>
           </div>
@@ -243,6 +254,18 @@ export default async function ContestDetail({
 
             {protocols.map((protocol: any) => {
               const findings = protocol.findings ?? []
+
+              const severityCounts = {
+                high: findings.filter(
+                  (f: any) => f.severity?.toLowerCase() === "high"
+                ).length,
+                medium: findings.filter(
+                  (f: any) => f.severity?.toLowerCase() === "medium"
+                ).length,
+                low: findings.filter(
+                  (f: any) => f.severity?.toLowerCase() === "low"
+                ).length,
+              }
 
               return (
                 <section
@@ -289,18 +312,52 @@ export default async function ContestDetail({
                       </h3>
                     </div>
 
-                    <span className="
-                      shrink-0
-                      rounded-lg
-                      border border-surface-border
-                      bg-background/60
-                      px-3 py-1.5
-                      text-xs
-                      tabular-nums
-                      text-muted
-                    ">
-                      {findings.length} Findings
-                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {severityCounts.high > 0 && (
+                        <span className="
+                          rounded-md
+                          border border-rose-500/25
+                          bg-rose-500/10
+                          px-2 py-1
+                          text-xs
+                          font-semibold
+                          tabular-nums
+                          text-rose-400
+                        ">
+                          {severityCounts.high}H
+                        </span>
+                      )}
+
+                      {severityCounts.medium > 0 && (
+                        <span className="
+                          rounded-md
+                          border border-amber-500/25
+                          bg-amber-500/10
+                          px-2 py-1
+                          text-xs
+                          font-semibold
+                          tabular-nums
+                          text-amber-400
+                        ">
+                          {severityCounts.medium}M
+                        </span>
+                      )}
+
+                      {severityCounts.low > 0 && (
+                        <span className="
+                          rounded-md
+                          border border-emerald-500/25
+                          bg-emerald-500/10
+                          px-2 py-1
+                          text-xs
+                          font-semibold
+                          tabular-nums
+                          text-emerald-400
+                        ">
+                          {severityCounts.low}L
+                        </span>
+                      )}
+                    </div>
 
                   </div>
 
