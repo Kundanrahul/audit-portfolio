@@ -1,30 +1,78 @@
+
 import { client } from "@/sanity/lib/client"
 import { contestsWithFindingsQuery } from "@/sanity/lib/queries"
 import ContestsList from "./ContestsList"
 
 export default async function ContestsPage() {
-    const contests = await client.fetch(
-       contestsWithFindingsQuery,
-       {},
-       { next: { revalidate: 60 } }
-      )
+  const contests = await client.fetch(
+    contestsWithFindingsQuery,
+    {},
+    { next: { revalidate: 60 } }
+  )
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900 text-slate-100 font-hacker">
-      <main className="flex min-h-screen w-full max-w-6xl flex-col px-6 py-16 animate-fadeIn">
-        {/*heading box */}
-        <div className="w-full flex justify-center mb-10">
-          <div className="bg-slate-800/20 border border-slate-700 rounded-md px-6 py-3 flex justify-center items-center">
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-capri animate-glow text-center">
-              Contests
-            </h1>
-          </div>
+    <main className="
+      mx-auto
+      min-h-[calc(100vh-8rem)]
+      w-full
+      max-w-6xl
+      px-4 sm:px-6
+      py-12 sm:py-16 lg:py-20
+      animate-fadeIn
+    ">
+
+      {/* PAGE HEADER */}
+
+      <section className="mb-10 sm:mb-12">
+
+        <div className="flex flex-col items-center text-center">
+
+          <span className="
+            mb-3
+            text-[10px] sm:text-xs
+            font-semibold
+            uppercase
+            tracking-[0.24em]
+            text-accent
+          ">
+            Security Research Archive
+          </span>
+
+          <h1 className="
+            text-2xl sm:text-3xl lg:text-4xl
+            font-bold
+            tracking-wide
+            text-foreground
+          ">
+            Contests
+          </h1>
+
+          <div className="
+            mt-4
+            h-[2px] w-12
+            rounded-full
+            bg-accent
+          " />
+
+          <p className="
+            mt-5
+            max-w-xl
+            text-sm sm:text-base
+            leading-relaxed
+            text-muted
+          ">
+            Explore security contests, protocols reviewed, and reported
+            vulnerabilities across different audit platforms.
+          </p>
+
         </div>
 
-        <ContestsList initialContests={contests} />
-      </main>
-    </div>
+      </section>
+
+      {/* CONTEST LIST */}
+
+      <ContestsList initialContests={contests} />
+
+    </main>
   )
 }
-
-
