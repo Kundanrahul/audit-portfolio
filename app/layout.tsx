@@ -1,12 +1,9 @@
+
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Share_Tech_Mono } from "next/font/google"
-import { GlobeAltIcon } from "@heroicons/react/24/outline"
 import { SiLinkedin } from "react-icons/si"
 import "./globals.css"
 import Navbar from "./components/Navbar"
-
-
 
 const hackerFont = Share_Tech_Mono({
   subsets: ["latin"],
@@ -27,55 +24,82 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${hackerFont.variable} antialiased bg-slate-900 text-slate-100 min-h-screen flex flex-col`}
+        className={`
+          ${hackerFont.variable}
+          antialiased
+          min-h-screen
+          flex flex-col
+          bg-background
+          text-foreground
+        `}
       >
-        {/* Navbar (client component) */}
+
+        {/* NAVBAR */}
+
         <Navbar />
 
-        {/* Main content */}
-        <main className="flex-1">{children}</main>
+        {/* PAGE CONTENT */}
 
-{/* Footer */}
-<footer className="bg-slate-900 border-t border-slate-800 mb-4 lg:mb-6">
-  <div className="mx-auto max-w-6xl px-4 py-3 sm:py-4 lg:py-6 flex items-center justify-between">
-    {/* Left-aligned copyright */}
-    <p className="text-[10px] sm:text-xs lg:text-sm font-semibold font-heading text-slate-400 tracking-wide text-left">
-      © {new Date().getFullYear()} 0xrox
-    </p>
+        <div className="flex-1">
+          {children}
+        </div>
 
-    {/* Centered LinkedIn link */}
-    <div className="flex-1 flex justify-center">
-      <a
-        href="https://www.linkedin.com/in/rahul-kundan-63b4b3248/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-capri font-heading text-[10px] sm:text-xs lg:text-sm transition-colors hover:text-slate-100 hover:underline"
-      >
-     <SiLinkedin className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-        
-      </a>
-    </div>
+        {/* FOOTER */}
 
-{/* Right-aligned Home link */}
-<div className="flex justify-end">
-  <Link
-    href="/"
-    className="inline-flex items-center gap-2 text-capri font-heading text-[10px] sm:text-xs lg:text-sm transition-colors hover:text-slate-100 hover:underline"
-  >
-    <GlobeAltIcon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-    Home
-  </Link>
-</div>
-  </div>
-</footer>
+        <footer className="
+          mt-auto
+          border-t border-surface-border
+          bg-[#101113]/90
+        ">
+
+          <div className="
+            mx-auto
+            flex max-w-6xl
+            items-center justify-between
+            gap-4
+            px-4 sm:px-6
+            py-4 sm:py-5
+          ">
+
+            {/* COPYRIGHT */}
+
+            <p className="
+              text-[10px] sm:text-xs
+              font-semibold
+              tracking-wide
+              text-muted
+            ">
+              © {new Date().getFullYear()} 0xrox
+            </p>
+
+            {/* LINKEDIN */}
+
+            <a
+              href="https://www.linkedin.com/in/rahul-kundan-63b4b3248/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit 0xrox on LinkedIn"
+              className="
+                inline-flex items-center justify-center
+                rounded-lg
+                border border-surface-border
+                bg-surface/70
+                p-2
+                text-muted
+                transition-all duration-300
+                hover:border-accent/40
+                hover:bg-accent/10
+                hover:text-accent
+              "
+            >
+              <SiLinkedin className="h-4 w-4 sm:h-5 sm:w-5" />
+            </a>
+
+          </div>
+
+        </footer>
+
       </body>
     </html>
   )
 }
-
-
-
-
-
-
-
