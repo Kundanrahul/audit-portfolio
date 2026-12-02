@@ -20,19 +20,16 @@ const navItems = [
     name: "Home",
     href: "/",
     icon: HomeIcon,
-    number: "01",
   },
   {
     name: "Findings",
     href: "/findings",
     icon: DocumentTextIcon,
-    number: "02",
   },
   {
     name: "Contests",
     href: "/contests",
     icon: TrophyIcon,
-    number: "03",
   },
 ]
 
@@ -307,24 +304,8 @@ export default function Navbar() {
                       <Icon className="w-[18px] h-[18px]" />
                     </span>
 
-                    <span className="flex flex-col gap-0.5">
-                      <span className="text-[13px] font-semibold tracking-wide">
-                        {item.name}
-                      </span>
-                      <span
-                        className={`
-                          text-[9px]
-                          font-medium
-                          tracking-[0.16em]
-                          ${
-                            active
-                              ? "text-accent/65"
-                              : "text-muted/65"
-                          }
-                        `}
-                      >
-                        {item.number}
-                      </span>
+                    <span className="text-[13px] font-semibold tracking-wide">
+                      {item.name}
                     </span>
                   </span>
 
@@ -358,7 +339,7 @@ export default function Navbar() {
             </span>
 
             <span className="text-[9px] tracking-wide text-muted/60">
-              Web3 Security Research
+              Web3 Security Researcher
             </span>
           </div>
         </div>
