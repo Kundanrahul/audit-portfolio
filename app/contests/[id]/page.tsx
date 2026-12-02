@@ -236,19 +236,6 @@ export default async function ContestDetail({
             </p>
           </div>
 
-          <span className="
-            shrink-0
-            rounded-lg
-            border border-surface-border
-            bg-surface
-            px-3 py-2
-            text-xs
-            tabular-nums
-            text-muted
-          ">
-            {totalFindings} Reports
-          </span>
-
         </div>
 
         {protocols.length > 0 ? (
