@@ -175,14 +175,27 @@ export default function ContestsList({
                           className="flex items-center justify-between gap-3"
                         >
 
-                          <span className="
-                            min-w-0
-                            truncate
-                            text-sm
-                            text-foreground/85
-                          ">
-                            {protocol.protocolName}
-                          </span>
+                       
+<span className="
+  inline-flex
+  min-w-[38px] h-8
+  items-center justify-center
+  rounded-lg
+  border border-accent/25
+  bg-accent/[0.07]
+  px-2.5
+  font-hacker
+  text-sm sm:text-base
+  font-bold
+  leading-none
+  tracking-tight
+  tabular-nums
+  text-accent
+  shadow-[0_0_12px_rgba(85,185,213,0.05)]
+">
+  {protocol.protocolName}
+</span>
+
 
                           <div className="flex shrink-0 items-center gap-1.5">
                             {severityCounts.high > 0 && (
