@@ -289,14 +289,24 @@ export default async function ContestDetail({
                         Contest Rank
                       </p>
 
-                      <h3 className="
-                        break-words
-                        text-base sm:text-lg
-                        font-semibold
-                        text-foreground
-                      ">
-                        {protocol.protocolName}
-                      </h3>
+<h3 className="
+  flex items-center justify-center
+  min-w-[64px] min-h-[64px]
+  rounded-xl
+  border border-accent/25
+  bg-accent/[0.07]
+  px-4 py-2
+  font-hacker
+  text-3xl sm:text-4xl
+  font-bold
+  leading-none
+  tracking-tight
+  tabular-nums
+  text-accent
+  shadow-[0_0_24px_rgba(85,185,213,0.08)]
+">
+  {protocol.protocolName}
+</h3>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
