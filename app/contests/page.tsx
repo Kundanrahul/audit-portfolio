@@ -1,4 +1,3 @@
-
 import { client } from "@/sanity/lib/client"
 import { contestsWithFindingsQuery } from "@/sanity/lib/queries"
 import ContestsList from "./ContestsList"
@@ -47,14 +46,16 @@ export default async function ContestsPage() {
 
             <h1 className="
               relative
-              font-hacker
-              text-lg sm:text-xl lg:text-2xl
+              flex items-center justify-center gap-3
+              text-base sm:text-lg
               font-semibold
-              tracking-normal
+              uppercase
+              tracking-[0.16em]
               text-accent
-              text-center
             ">
-              CONTESTS
+              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-accent" />
+              <span className="-mr-[0.16em]">Contests</span>
+              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-accent" />
             </h1>
 
             <p className="
