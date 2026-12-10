@@ -1,4 +1,3 @@
-
 import Link from "next/link"
 import Image from "next/image"
 import { client } from "@/sanity/lib/client"
@@ -15,6 +14,7 @@ import {
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
+  InformationCircleIcon,
 } from "@heroicons/react/24/outline"
 
 import {
@@ -61,6 +61,18 @@ function formatDate(date?: string) {
   })
 }
 
+// The notice already shows an info icon, so drop an "ⓘ :" prefix typed
+// in Sanity and capitalise the first letter.
+function formatNotice(content?: string) {
+  if (!content) return ""
+
+  const text = content
+    .replace(/^\s*(?:\u24D8|\u2139\uFE0F?|\(i\))\s*:?\s*/u, "")
+    .trim()
+
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 export default async function Home() {
   const findings = await client.fetch(
     findingsQuery,
@@ -88,6 +100,8 @@ export default async function Home() {
     { next: { revalidate: 60 } }
   )
 
+  const notice = formatNotice(midHeading?.content)
+
   return (
     <main className="
       mx-auto
@@ -106,7 +120,7 @@ export default async function Home() {
         grid-cols-1
         items-center
         gap-8 sm:gap-10
-        lg:grid-cols-[1fr_1.1fr]
+        lg:grid-cols-[1fr_36rem]
         lg:gap-12
       ">
 
@@ -544,20 +558,20 @@ export default async function Home() {
       <section className="mt-16 sm:mt-20">
 
         <div className="mb-6 flex items-end justify-between gap-4">
-
-          <div>
-
-           <h2 className="
-    font-hacker
-    text-lg sm:text-xl lg:text-2xl
-    font-semibold
-    tracking-normal
-    text-accent
-  ">
-    PROTOCOLS SECURED
-  </h2>
-          </div>
-
+          <h2 className="
+            flex items-center gap-3
+            text-sm sm:text-base
+            font-semibold
+            uppercase
+            tracking-[0.16em]
+            text-accent
+          ">
+            <span
+              aria-hidden="true"
+              className="h-[2px] w-6 rounded-full bg-accent"
+            />
+            Protocols Secured
+          </h2>
         </div>
 
         <div className="
@@ -597,32 +611,61 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* MID HEADING */}
+      {/* MID HEADING — NOTICE */}
 
-{/* MID HEADING */}
+      {notice && (
+        <section className="mt-16 sm:mt-20 flex justify-center">
+          <div
+            role="note"
+            className="
+              relative
+              flex w-full max-w-2xl
+              items-start gap-3.5
+              overflow-hidden
+              rounded-xl
+              border border-accent/15
+              bg-accent/[0.04]
+              py-4 pl-5 pr-5 sm:pr-6
+            "
+          >
+            <span
+              aria-hidden="true"
+              className="
+                absolute inset-y-0 left-0
+                w-[3px]
+                bg-linear-to-b
+                from-accent/80
+                to-accent/20
+              "
+            />
 
-{midHeading && (
-  <section className="mt-16 sm:mt-20 px-4 text-center">
-    <h2 className="
-      mx-auto
-      max-w-3xl
-      text-sm sm:text-base lg:text-lg
-      font-medium
-      leading-relaxed
-      tracking-wide
-      text-muted
-    ">
-      {midHeading.content}
-    </h2>
+            <span className="
+              mt-0.5
+              flex h-8 w-8 shrink-0
+              items-center justify-center
+              rounded-lg
+              border border-accent/20
+              bg-accent/10
+              text-accent
+            ">
+              <InformationCircleIcon className="h-[18px] w-[18px]" />
+            </span>
 
-    <div className="
-      mx-auto mt-4
-      h-[2px] w-10
-      rounded-full
-      bg-accent
-    " />
-  </section>
-)}
+            <div className="min-w-0">
+              <p className="page-kicker">Notice</p>
+
+              <p className="
+                mt-1
+                text-sm sm:text-[15px]
+                leading-relaxed
+                text-foreground/85
+              ">
+                {notice}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* LATEST FINDINGS */}
 
@@ -634,38 +677,45 @@ export default async function Home() {
           items-end justify-between
           gap-4
         ">
-
-          <div>
-         <h2 className="
-    font-hacker
-    text-lg sm:text-xl lg:text-2xl
-    font-semibold
-    tracking-normal
-    text-accent
-  ">
-    LATEST FINDINGS
-  </h2>
-          </div>
-
+          <h2 className="
+            flex items-center gap-3
+            text-sm sm:text-base
+            font-semibold
+            uppercase
+            tracking-[0.16em]
+            text-accent
+          ">
+            <span
+              aria-hidden="true"
+              className="h-[2px] w-6 rounded-full bg-accent"
+            />
+            Latest Findings
+          </h2>
         </div>
 
         {previewFindings.length > 0 ? (
           <div className="
-            overflow-hidden
-            rounded-xl
-            border border-surface-border
-            bg-surface/60
-            shadow-[0_8px_24px_rgba(0,0,0,0.12)]
+            md:overflow-hidden
+            md:rounded-xl
+            md:border md:border-surface-border
+            md:bg-surface/60
+            md:shadow-[0_8px_24px_rgba(0,0,0,0.12)]
           ">
 
-            {/* MOBILE FINDING CARDS */}
+            {/* MOBILE FINDING CARDS — one card each, with space between */}
 
-            <div className="divide-y divide-surface-border md:hidden">
+            <div className="flex flex-col gap-3 md:hidden">
 
               {previewFindings.map((f: any) => (
                 <article
                   key={f._id}
-                  className="space-y-3 p-4"
+                  className="
+                    space-y-3
+                    rounded-xl
+                    border border-surface-border
+                    bg-surface/60
+                    p-4
+                  "
                 >
 
                   <div className="
