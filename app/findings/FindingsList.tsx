@@ -354,7 +354,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                       px-3 py-2.5
                       text-center text-xs text-muted/50
                     ">
-                      No contest link
+                      Private
                     </div>
                   )}
 
@@ -387,7 +387,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                       px-3 py-2.5
                       text-center text-xs text-muted/50
                     ">
-                      No report link
+                      Private
                     </div>
                   )}
                 </div>
@@ -500,7 +500,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                         Contest <span className="text-xs opacity-70">↗</span>
                       </a>
                     ) : (
-                      <span className="text-muted/50">—</span>
+                      <span className="text-muted/50">Private</span>
                     )}
                   </td>
 
@@ -521,7 +521,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                         Report <span className="text-xs opacity-70">↗</span>
                       </a>
                     ) : (
-                      <span className="text-muted/50">—</span>
+                      <span className="text-muted/50">Private</span>
                     )}
                   </td>
 
