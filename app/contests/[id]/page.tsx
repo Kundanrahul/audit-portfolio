@@ -243,8 +243,8 @@ export default async function ContestDetail({
         <div className="mb-6">
 
           <h2 className="
-            flex items-center gap-3
-            text-sm sm:text-base
+            flex items-center gap-2.5 sm:gap-3
+            text-xs sm:text-sm lg:text-base
             font-semibold
             uppercase
             tracking-[0.16em]
@@ -252,17 +252,18 @@ export default async function ContestDetail({
           ">
             <span
               aria-hidden="true"
-              className="h-[2px] w-6 rounded-full bg-accent"
+              className="h-[2px] w-5 sm:w-6 rounded-full bg-accent"
             />
             Audit Findings
           </h2>
 
           <p className="
-            mt-2 pl-9
-            text-[10px] sm:text-xs
-            leading-relaxed
-            tracking-[0.12em]
+            mt-1.5 sm:mt-2
+            pl-[30px] sm:pl-9
+            text-[9px] sm:text-[11px]
+            font-semibold
             uppercase
+            tracking-[0.16em]
             text-muted
           ">
             Reported vulnerabilities
