@@ -747,7 +747,7 @@ export default async function Home() {
                       </a>
                     ) : (
                       <span className="text-xs text-muted">
-                        {f.contest || "Contest"}
+                        Private
                       </span>
                     )}
 
@@ -769,7 +769,7 @@ export default async function Home() {
                       </a>
                     ) : (
                       <span className="text-xs text-muted">
-                        Report unavailable
+                        Private
                       </span>
                     )}
 
@@ -890,7 +890,7 @@ export default async function Home() {
                           </a>
                         ) : (
                           <span className="text-muted">
-                            {f.contest || "-"}
+                            Private
                           </span>
                         )}
                       </td>
@@ -912,7 +912,7 @@ export default async function Home() {
                             View Report ↗
                           </a>
                         ) : (
-                          <span className="text-muted">-</span>
+                          <span className="text-muted">Private</span>
                         )}
                       </td>
 
