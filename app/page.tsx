@@ -613,7 +613,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* MID HEADING — NOTICE (box fits its text) */}
+           {/* MID HEADING — NOTICE (box fits its text) */}
 
       {notice && (
         <section className="mt-16 sm:mt-20 flex justify-center">
@@ -622,7 +622,7 @@ export default async function Home() {
             className="
               relative
               inline-flex max-w-2xl
-              items-start gap-3 sm:gap-3.5
+              items-center gap-3 sm:gap-3.5
               overflow-hidden
               rounded-xl
               border border-accent/15
@@ -642,7 +642,6 @@ export default async function Home() {
             />
 
             <span className="
-              mt-0.5
               flex h-6 w-6 sm:h-8 sm:w-8 shrink-0
               items-center justify-center
               rounded-md sm:rounded-lg
@@ -653,8 +652,14 @@ export default async function Home() {
               <InformationCircleIcon className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" />
             </span>
 
-            <div className="min-w-0">
+            {/* Label above the text on phones, on one line from tablet up */}
+            <div className="
+              min-w-0
+              flex flex-col sm:flex-row sm:items-center
+              gap-0.5 sm:gap-3
+            ">
               <p className="
+                shrink-0
                 text-[10px] sm:text-[11px]
                 font-semibold
                 uppercase
@@ -664,11 +669,17 @@ export default async function Home() {
                 Notice
               </p>
 
+              <span
+                aria-hidden="true"
+                className="hidden h-4 w-px shrink-0 bg-accent/25 sm:block"
+              />
+
               <p className="
-                mt-1
-                text-sm sm:text-[15px]
-                leading-relaxed
-                text-foreground/85
+                text-[13px] sm:text-sm
+                font-medium
+                leading-5 sm:leading-6
+                tracking-[-0.006em]
+                text-foreground/90
               ">
                 {notice}
               </p>
@@ -676,7 +687,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
       {/* LATEST FINDINGS */}
 
       <section className="mt-16 sm:mt-20">
