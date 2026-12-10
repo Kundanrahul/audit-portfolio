@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react"
 import type { KeyboardEvent } from "react"
+import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline"
 
 /* ------------------------------------------------------------------ */
 /* SEVERITY FILTER OPTIONS                                             */
@@ -326,26 +327,47 @@ function SeverityFilter({
 export default function FindingsList({ findings }: { findings: any[] }) {
   const [visibleCount, setVisibleCount] = useState(10)
   const [severityFilter, setSeverityFilter] = useState("All")
+  const [query, setQuery] = useState("")
 
+  const searchId = useId()
+  const normalizedQuery = query.trim().toLowerCase()
+
+  const updateQuery = (value: string) => {
+    setQuery(value)
+    setVisibleCount(10)
+  }
+
+  // Findings whose title, protocol or platform match the search
+  const searchedFindings = useMemo(() => {
+    if (!normalizedQuery) return findings
+
+    return findings.filter((f: any) =>
+      [f.title, f.protocol, f.platform].some((field) =>
+        String(field ?? "").toLowerCase().includes(normalizedQuery)
+      )
+    )
+  }, [findings, normalizedQuery])
+
+  // Dropdown counts follow the search, so they always match what you'd see
   const severityCounts = useMemo(() => {
-    const counts: Record<string, number> = { All: findings.length }
+    const counts: Record<string, number> = { All: searchedFindings.length }
 
     for (const option of SEVERITY_OPTIONS) {
       if (option.value === "All") continue
 
-      counts[option.value] = findings.filter(
+      counts[option.value] = searchedFindings.filter(
         (f: any) =>
           normalizeSeverity(f.severity) === normalizeSeverity(option.value)
       ).length
     }
 
     return counts
-  }, [findings])
+  }, [searchedFindings])
 
   const filteredFindings =
     severityFilter === "All"
-      ? findings
-      : findings.filter(
+      ? searchedFindings
+      : searchedFindings.filter(
           (f: any) =>
             normalizeSeverity(f.severity) ===
             normalizeSeverity(severityFilter)
@@ -412,21 +434,23 @@ export default function FindingsList({ findings }: { findings: any[] }) {
 
             <h1 className="
               relative
-              font-hacker
-              text-lg sm:text-xl lg:text-2xl
+              flex items-center justify-center gap-3
+              text-base sm:text-lg
               font-semibold
-              tracking-normal
+              uppercase
+              tracking-[0.16em]
               text-accent
-              text-center
             ">
-              FINDINGS
+              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-accent" />
+              <span className="-mr-[0.16em]">Findings</span>
+              <span aria-hidden="true" className="h-[2px] w-6 rounded-full bg-accent" />
             </h1>
 
             <p className="
               relative
               mt-2
               text-muted
-              text-[9px] sm:text-xs
+              text-[10px] sm:text-xs
               text-center
               tracking-[0.15em]
             ">
@@ -435,9 +459,9 @@ export default function FindingsList({ findings }: { findings: any[] }) {
           </div>
         </div>
 
-        {/* FILTER AND COUNT */}
+        {/* FILTER, SEARCH AND COUNT */}
 
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end">
 
           {/* FILTER */}
 
@@ -454,7 +478,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
             {/* MOBILE RESULT COUNT */}
 
             <div className="sm:hidden pb-0.5 text-right">
-              <span className="block text-[9px] uppercase tracking-wider text-muted">
+              <span className="block text-[10px] uppercase tracking-wider text-muted">
                 Entries
               </span>
               <span className="text-xs font-semibold tabular-nums text-foreground">
@@ -465,10 +489,104 @@ export default function FindingsList({ findings }: { findings: any[] }) {
             </div>
           </div>
 
+          {/* SEARCH */}
+
+          <div className="w-full sm:w-64">
+            <label
+              htmlFor={searchId}
+              className="
+                mb-2 block
+                text-[10px] sm:text-xs
+                font-semibold
+                uppercase
+                tracking-[0.12em]
+                text-muted
+              "
+            >
+              Search
+            </label>
+
+            <div className="relative">
+              <MagnifyingGlassIcon
+                aria-hidden="true"
+                className="
+                  pointer-events-none
+                  absolute left-3 top-1/2
+                  h-4 w-4
+                  -translate-y-1/2
+                  text-muted
+                "
+              />
+
+              <input
+                id={searchId}
+                type="search"
+                value={query}
+                onChange={(event) => updateQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && query) {
+                    event.preventDefault()
+                    updateQuery("")
+                  }
+                }}
+                placeholder="Title, protocol or platform"
+                autoComplete="off"
+                spellCheck={false}
+                className="
+                  h-10 sm:h-11
+                  w-full
+                  appearance-none
+                  rounded-lg
+                  border border-surface-border
+                  bg-surface
+                  pl-9 pr-9
+                  text-base sm:text-sm
+                  font-medium
+                  text-foreground
+                  placeholder:font-normal
+                  placeholder:text-xs sm:placeholder:text-sm
+                  placeholder:text-muted/70
+                  shadow-sm shadow-black/10
+                  transition-all duration-200
+                  hover:border-accent/40
+                  hover:bg-surface-card
+                  focus:border-accent/70
+                  focus:bg-surface-card
+                  focus:ring-2
+                  focus:ring-accent/15
+                  focus:outline-none!
+                  [&::-webkit-search-cancel-button]:hidden
+                "
+              />
+
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => updateQuery("")}
+                  aria-label="Clear search"
+                  className="
+                    absolute right-2 top-1/2
+                    flex h-6 w-6
+                    -translate-y-1/2
+                    items-center justify-center
+                    rounded-md
+                    text-muted
+                    transition-colors duration-200
+                    hover:bg-white/5
+                    hover:text-accent
+                  "
+                >
+                  <XMarkIcon className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          </div>
+
           {/* DESKTOP RESULT COUNT */}
 
           <div className="
             hidden sm:flex
+            sm:ml-auto
             items-center justify-end gap-3
             text-xs sm:text-sm
             text-muted
@@ -562,7 +680,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   pt-4
                 ">
                   <div className="min-w-0">
-                    <p className="mb-1.5 text-[9px] uppercase tracking-[0.15em] text-muted">
+                    <p className="mb-1.5 text-[10px] uppercase tracking-[0.15em] text-muted">
                       Platform
                     </p>
 
@@ -572,7 +690,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="mb-1.5 text-[9px] uppercase tracking-[0.15em] text-muted">
+                    <p className="mb-1.5 text-[10px] uppercase tracking-[0.15em] text-muted">
                       Protocol
                     </p>
 
@@ -661,145 +779,147 @@ export default function FindingsList({ findings }: { findings: any[] }) {
           ))}
         </div>
 
-        {/* DESKTOP FINDINGS TABLE */}
+        {/* DESKTOP FINDINGS TABLE (hidden when there are no results) */}
 
-        <div className="
-          hidden md:block
-          w-full overflow-x-auto
-          rounded-xl
-          border border-surface-border
-          bg-surface/50
-          shadow-xl shadow-black/10
-          backdrop-blur-sm
-        ">
-          <table className="w-full min-w-[900px] border-collapse text-left">
+        {visibleFindings.length > 0 && (
+          <div className="
+            hidden md:block
+            w-full overflow-x-auto
+            rounded-xl
+            border border-surface-border
+            bg-surface/50
+            shadow-xl shadow-black/10
+            backdrop-blur-sm
+          ">
+            <table className="w-full min-w-[900px] border-collapse text-left">
 
-            <thead>
-              <tr className="border-b border-surface-border bg-surface">
-                {[
-                  "Severity",
-                  "Issue",
-                  "Platform",
-                  "Protocol",
-                  "Contest",
-                  "Report",
-                  "Date",
-                ].map((heading) => (
-                  <th
-                    key={heading}
+              <thead>
+                <tr className="border-b border-surface-border bg-surface">
+                  {[
+                    "Severity",
+                    "Issue",
+                    "Platform",
+                    "Protocol",
+                    "Contest",
+                    "Report",
+                    "Date",
+                  ].map((heading) => (
+                    <th
+                      key={heading}
+                      className="
+                        whitespace-nowrap
+                        px-6 py-5
+                        text-xs font-semibold
+                        uppercase tracking-wider
+                        text-muted
+                      "
+                    >
+                      {heading}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-surface-border/70">
+                {visibleFindings.map((f: any) => (
+                  <tr
+                    key={f._id}
                     className="
-                      whitespace-nowrap
-                      px-6 py-5
-                      text-xs font-semibold
-                      uppercase tracking-wider
-                      text-muted
+                      group
+                      transition-colors duration-200
+                      hover:bg-accent/[0.045]
                     "
                   >
-                    {heading}
-                  </th>
+                    <td className="whitespace-nowrap px-6 py-5">
+                      <span className={`
+                        inline-flex items-center
+                        rounded-md border
+                        px-3 py-1.5
+                        text-[10px] font-semibold
+                        uppercase tracking-wide
+                        ${getSeverityStyle(f.severity)}
+                      `}>
+                        {f.severity || "Unspecified"}
+                      </span>
+                    </td>
+
+                    <td className="min-w-[280px] max-w-[380px] px-6 py-5">
+                      <span className="
+                        text-sm font-medium
+                        leading-relaxed
+                        text-foreground
+                        transition-colors duration-200
+                        group-hover:text-accent
+                      ">
+                        {f.title}
+                      </span>
+                    </td>
+
+                    <td className="whitespace-nowrap px-6 py-5">
+                      <span className="text-sm text-muted">
+                        {f.platform || "-"}
+                      </span>
+                    </td>
+
+                    <td className="whitespace-nowrap px-6 py-5">
+                      <span className="text-sm text-foreground/80">
+                        {f.protocol || "-"}
+                      </span>
+                    </td>
+
+                    <td className="whitespace-nowrap px-6 py-5">
+                      {f.contestLink ? (
+                        <a
+                          href={f.contestLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="
+                            inline-flex items-center gap-1.5
+                            text-sm font-medium
+                            text-muted
+                            transition-colors duration-200
+                            hover:text-accent
+                          "
+                        >
+                          Contest <span className="text-xs opacity-70">↗</span>
+                        </a>
+                      ) : (
+                        <span className="text-muted/50">Private</span>
+                      )}
+                    </td>
+
+                    <td className="whitespace-nowrap px-6 py-5">
+                      {f.pocLink ? (
+                        <a
+                          href={f.pocLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="
+                            inline-flex items-center gap-1.5
+                            text-sm font-medium
+                            text-accent
+                            transition-colors duration-200
+                            hover:text-accent-hover
+                          "
+                        >
+                          View Report <span className="text-xs opacity-70">↗</span>
+                        </a>
+                      ) : (
+                        <span className="text-muted/50">Private</span>
+                      )}
+                    </td>
+
+                    <td className="whitespace-nowrap px-6 py-5">
+                      <span className="text-sm tabular-nums text-muted">
+                        {formatDate(f.date)}
+                      </span>
+                    </td>
+                  </tr>
                 ))}
-              </tr>
-            </thead>
-
-            <tbody className="divide-y divide-surface-border/70">
-              {visibleFindings.map((f: any) => (
-                <tr
-                  key={f._id}
-                  className="
-                    group
-                    transition-colors duration-200
-                    hover:bg-accent/[0.045]
-                  "
-                >
-                  <td className="whitespace-nowrap px-6 py-5">
-                    <span className={`
-                      inline-flex items-center
-                      rounded-md border
-                      px-3 py-1.5
-                      text-[10px] font-semibold
-                      uppercase tracking-wide
-                      ${getSeverityStyle(f.severity)}
-                    `}>
-                      {f.severity || "Unspecified"}
-                    </span>
-                  </td>
-
-                  <td className="min-w-[280px] max-w-[380px] px-6 py-5">
-                    <span className="
-                      text-sm font-medium
-                      leading-relaxed
-                      text-foreground
-                      transition-colors duration-200
-                      group-hover:text-accent
-                    ">
-                      {f.title}
-                    </span>
-                  </td>
-
-                  <td className="whitespace-nowrap px-6 py-5">
-                    <span className="text-sm text-muted">
-                      {f.platform || "-"}
-                    </span>
-                  </td>
-
-                  <td className="whitespace-nowrap px-6 py-5">
-                    <span className="text-sm text-foreground/80">
-                      {f.protocol || "-"}
-                    </span>
-                  </td>
-
-                  <td className="whitespace-nowrap px-6 py-5">
-                    {f.contestLink ? (
-                      <a
-                        href={f.contestLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                          inline-flex items-center gap-1.5
-                          text-sm font-medium
-                          text-muted
-                          transition-colors duration-200
-                          hover:text-accent
-                        "
-                      >
-                        Contest <span className="text-xs opacity-70">↗</span>
-                      </a>
-                    ) : (
-                      <span className="text-muted/50">Private</span>
-                    )}
-                  </td>
-
-                  <td className="whitespace-nowrap px-6 py-5">
-                    {f.pocLink ? (
-                      <a
-                        href={f.pocLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                          inline-flex items-center gap-1.5
-                          text-sm font-medium
-                          text-accent
-                          transition-colors duration-200
-                          hover:text-accent-hover
-                        "
-                      >
-                        Report <span className="text-xs opacity-70">↗</span>
-                      </a>
-                    ) : (
-                      <span className="text-muted/50">Private</span>
-                    )}
-                  </td>
-
-                  <td className="whitespace-nowrap px-6 py-5">
-                    <span className="text-sm tabular-nums text-muted">
-                      {formatDate(f.date)}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+            </table>
+          </div>
+        )}
 
         {/* EMPTY STATE */}
 
@@ -811,14 +931,19 @@ export default function FindingsList({ findings }: { findings: any[] }) {
             px-5 py-16
             text-center
           ">
-            <div className="mb-3 text-2xl text-muted/60">⌕</div>
+            <MagnifyingGlassIcon
+              aria-hidden="true"
+              className="mx-auto mb-3 h-7 w-7 text-muted/60"
+            />
 
             <h3 className="mb-1 text-sm font-semibold text-foreground">
               No findings found
             </h3>
 
             <p className="text-xs text-muted">
-              Try selecting another severity filter.
+              {normalizedQuery
+                ? "Try a different search or severity filter."
+                : "Try selecting another severity filter."}
             </p>
           </div>
         )}
@@ -864,7 +989,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   bg-surface
                   px-6 py-3
                   text-xs sm:text-sm
-                  font-medium
+                  font-semibold
                   text-foreground
                   transition-all duration-200
                   hover:-translate-y-0.5
@@ -873,7 +998,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   active:translate-y-0
                 "
               >
-                Collapse Back
+                Show Less
               </button>
             )}
           </div>
