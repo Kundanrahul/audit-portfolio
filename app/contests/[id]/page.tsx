@@ -475,7 +475,7 @@ export default async function ContestDetail({
                                 </p>
 
                                 <p className="mt-1 truncate text-xs text-foreground/80">
-                                  {f.contest || "-"}
+                                  Private
                                 </p>
                               </div>
 
@@ -499,7 +499,7 @@ export default async function ContestDetail({
                               </a>
                             ) : (
                               <span className="text-xs text-muted">
-                                Report unavailable
+                                Private
                               </span>
                             )}
 
@@ -602,7 +602,7 @@ export default async function ContestDetail({
                                 </td>
 
                                 <td className="px-5 py-4 text-muted whitespace-nowrap">
-                                  {f.contest || "-"}
+                                  Private
                                 </td>
 
                                 <td className="px-5 py-4 whitespace-nowrap">
@@ -622,7 +622,7 @@ export default async function ContestDetail({
                                       View Report ↗
                                     </a>
                                   ) : (
-                                    <span className="text-muted">-</span>
+                                    <span className="text-muted">Private</span>
                                   )}
                                 </td>
 
