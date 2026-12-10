@@ -187,7 +187,7 @@ export default async function Home() {
               tracking-[0.17em]
               text-accent
             ">
-              Independent Security Researcher
+              Breaking DeFi before attackers do
             </span>
           </div>
 
