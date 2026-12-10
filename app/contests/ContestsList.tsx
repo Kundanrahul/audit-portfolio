@@ -271,19 +271,18 @@ export default function ContestsList({
                 border-t border-surface-border
               ">
 
-             
 <div>
   <p className="text-[10px] uppercase tracking-wider text-muted">
     Total findings
   </p>
 
-  <div className="mt-2 flex justify-center">
+  <div className="mt-2">
     <p className="
-      flex h-8 min-w-[38px]
+      flex h-8 w-fit min-w-[38px]
       items-center justify-center
       rounded-lg
-      border border-amber-500/25
-      bg-amber-500/[0.08]
+      border border-violet-400/25
+      bg-violet-400/[0.08]
       px-2.5
       font-hacker
       text-sm sm:text-base
@@ -291,14 +290,13 @@ export default function ContestsList({
       leading-none
       tracking-tight
       tabular-nums
-      text-amber-400
-      shadow-[0_0_12px_rgba(251,191,36,0.05)]
+      text-violet-300
+      shadow-[0_0_12px_rgba(167,139,250,0.05)]
     ">
       {totalFindings}
     </p>
   </div>
-</div>
-   
+</div>             
            
                 <span className="
                   inline-flex items-center gap-2
