@@ -181,7 +181,7 @@ export default async function Home() {
             " />
 
             <span className="
-              text-[9px] sm:text-[10px]
+              text-[10px]
               font-semibold
               uppercase
               tracking-[0.17em]
@@ -356,17 +356,18 @@ export default async function Home() {
           {/* CONTESTS */}
 
           <div className="
-            flex items-center gap-3 sm:gap-4
+            flex items-center gap-2.5 sm:gap-4
+            max-[359px]:flex-col max-[359px]:items-start
             rounded-xl
             border border-surface-border
             bg-surface/70
-            px-4 py-4 sm:px-5
+            px-3.5 py-4 sm:px-5
             transition-all duration-300
             hover:border-accent/30
             hover:bg-surface-card
           ">
             <div className="
-              flex h-10 w-10 shrink-0
+              flex h-9 w-9 sm:h-10 sm:w-10 shrink-0
               items-center justify-center
               rounded-lg
               bg-accent/10
@@ -394,17 +395,18 @@ export default async function Home() {
           {/* TVL */}
 
           <div className="
-            flex items-center gap-3 sm:gap-4
+            flex items-center gap-2.5 sm:gap-4
+            max-[359px]:flex-col max-[359px]:items-start
             rounded-xl
             border border-surface-border
             bg-surface/70
-            px-4 py-4 sm:px-5
+            px-3.5 py-4 sm:px-5
             transition-all duration-300
             hover:border-accent/30
             hover:bg-surface-card
           ">
             <div className="
-              flex h-10 w-10 shrink-0
+              flex h-9 w-9 sm:h-10 sm:w-10 shrink-0
               items-center justify-center
               rounded-lg
               bg-accent/10
@@ -559,8 +561,8 @@ export default async function Home() {
 
         <div className="mb-6 flex items-end justify-between gap-4">
           <h2 className="
-            flex items-center gap-3
-            text-sm sm:text-base
+            flex items-center gap-2.5 sm:gap-3
+            text-xs sm:text-sm lg:text-base
             font-semibold
             uppercase
             tracking-[0.16em]
@@ -568,7 +570,7 @@ export default async function Home() {
           ">
             <span
               aria-hidden="true"
-              className="h-[2px] w-6 rounded-full bg-accent"
+              className="h-[2px] w-5 sm:w-6 rounded-full bg-accent"
             />
             Protocols Secured
           </h2>
@@ -611,7 +613,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* MID HEADING — NOTICE */}
+      {/* MID HEADING — NOTICE (box fits its text) */}
 
       {notice && (
         <section className="mt-16 sm:mt-20 flex justify-center">
@@ -619,7 +621,7 @@ export default async function Home() {
             role="note"
             className="
               relative
-              flex w-full max-w-2xl
+              inline-flex max-w-2xl
               items-start gap-3 sm:gap-3.5
               overflow-hidden
               rounded-xl
@@ -686,8 +688,8 @@ export default async function Home() {
           gap-4
         ">
           <h2 className="
-            flex items-center gap-3
-            text-sm sm:text-base
+            flex items-center gap-2.5 sm:gap-3
+            text-xs sm:text-sm lg:text-base
             font-semibold
             uppercase
             tracking-[0.16em]
@@ -695,7 +697,7 @@ export default async function Home() {
           ">
             <span
               aria-hidden="true"
-              className="h-[2px] w-6 rounded-full bg-accent"
+              className="h-[2px] w-5 sm:w-6 rounded-full bg-accent"
             />
             Latest Findings
           </h2>
@@ -768,7 +770,7 @@ export default async function Home() {
                   ">
 
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wider text-muted">
+                      <p className="text-[10px] uppercase tracking-wider text-muted">
                         Platform
                       </p>
                       <p className="mt-1 truncate text-xs text-foreground/80">
@@ -777,7 +779,7 @@ export default async function Home() {
                     </div>
 
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wider text-muted">
+                      <p className="text-[10px] uppercase tracking-wider text-muted">
                         Protocol
                       </p>
                       <p className="mt-1 truncate text-xs text-foreground/80">
@@ -795,6 +797,7 @@ export default async function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="
+                          -my-3 py-3
                           text-xs font-medium
                           text-muted
                           hover:text-accent
@@ -815,6 +818,7 @@ export default async function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="
+                          -my-3 py-3
                           inline-flex items-center gap-1.5
                           text-xs font-semibold
                           text-accent
