@@ -192,10 +192,10 @@ export default async function ContestDetail({
     ">
       {totalFindings}
     </p>
-  </div>
-</div>
-
         </div>
+       </div>
+    </div>
+  </div>
       </section>
 
       {/* PROTOCOL SECTIONS */}
