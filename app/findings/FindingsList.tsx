@@ -1,15 +1,346 @@
-
 "use client"
 
-import { useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
+import type { KeyboardEvent } from "react"
+
+/* ------------------------------------------------------------------ */
+/* SEVERITY FILTER OPTIONS                                             */
+/* ------------------------------------------------------------------ */
+
+const SEVERITY_OPTIONS = [
+  { value: "All", label: "All severities", tone: "text-accent" },
+  { value: "High", label: "High", tone: "text-rose-400" },
+  { value: "Medium", label: "Medium", tone: "text-amber-400" },
+  { value: "Low", label: "Low", tone: "text-emerald-400" },
+]
+
+const normalizeSeverity = (severity?: string) => {
+  return severity?.trim().toLowerCase() || ""
+}
+
+/* ------------------------------------------------------------------ */
+/* SEVERITY DROPDOWN                                                   */
+/* ------------------------------------------------------------------ */
+
+function SeverityFilter({
+  value,
+  onChange,
+  counts,
+}: {
+  value: string
+  onChange: (value: string) => void
+  counts: Record<string, number>
+}) {
+  const id = useId()
+  const labelId = `${id}-label`
+  const listboxId = `${id}-listbox`
+  const optionId = (index: number) => `${id}-option-${index}`
+
+  const selectedIndex = Math.max(
+    0,
+    SEVERITY_OPTIONS.findIndex((option) => option.value === value)
+  )
+  const selected = SEVERITY_OPTIONS[selectedIndex]
+
+  const [open, setOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(selectedIndex)
+
+  const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLDivElement>(null)
+
+  // Close when clicking or tapping anywhere outside the dropdown
+  useEffect(() => {
+    if (!open) return
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false)
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown)
+    return () => document.removeEventListener("pointerdown", handlePointerDown)
+  }, [open])
+
+  const openMenu = () => {
+    setActiveIndex(selectedIndex)
+    setOpen(true)
+  }
+
+  const choose = (index: number) => {
+    onChange(SEVERITY_OPTIONS[index].value)
+    setOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const last = SEVERITY_OPTIONS.length - 1
+
+    switch (event.key) {
+      case "ArrowDown":
+        event.preventDefault()
+        if (!open) openMenu()
+        else setActiveIndex((index) => Math.min(index + 1, last))
+        break
+
+      case "ArrowUp":
+        event.preventDefault()
+        if (!open) openMenu()
+        else setActiveIndex((index) => Math.max(index - 1, 0))
+        break
+
+      case "Home":
+        if (open) {
+          event.preventDefault()
+          setActiveIndex(0)
+        }
+        break
+
+      case "End":
+        if (open) {
+          event.preventDefault()
+          setActiveIndex(last)
+        }
+        break
+
+      case "Enter":
+      case " ":
+        event.preventDefault()
+        if (open) choose(activeIndex)
+        else openMenu()
+        break
+
+      case "Escape":
+        if (open) {
+          event.preventDefault()
+          setOpen(false)
+        }
+        break
+
+      case "Tab":
+        setOpen(false)
+        break
+    }
+  }
+
+  return (
+    <div>
+      <span
+        id={labelId}
+        onClick={() => triggerRef.current?.focus()}
+        className="
+          mb-2 block
+          text-[10px] sm:text-xs
+          font-semibold
+          uppercase
+          tracking-[0.12em]
+          text-muted
+        "
+      >
+        Filter by severity
+      </span>
+
+      <div ref={rootRef} className="relative w-[180px] sm:w-56">
+
+        {/* TRIGGER */}
+
+        <div
+          ref={triggerRef}
+          role="combobox"
+          tabIndex={0}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={listboxId}
+          aria-labelledby={labelId}
+          aria-activedescendant={open ? optionId(activeIndex) : undefined}
+          onClick={() => (open ? setOpen(false) : openMenu())}
+          onKeyDown={handleKeyDown}
+          className={`
+            flex
+            h-10 sm:h-11
+            w-full
+            cursor-pointer
+            select-none
+            items-center
+            gap-2.5
+            rounded-lg
+            border
+            pl-3 pr-3
+            text-xs sm:text-sm
+            font-medium
+            text-foreground
+            shadow-sm shadow-black/10
+            outline-none
+            transition-all duration-200
+            focus-visible:border-accent/70
+            focus-visible:ring-2
+            focus-visible:ring-accent/15
+            ${
+              open
+                ? "border-accent/60 bg-surface-card ring-2 ring-accent/15"
+                : "border-surface-border bg-surface hover:border-accent/40 hover:bg-surface-card"
+            }
+          `}
+        >
+          <span
+            aria-hidden="true"
+            className={`
+              h-1.5 w-1.5 shrink-0
+              rounded-full
+              bg-current
+              shadow-[0_0_8px_currentColor]
+              ${selected.tone}
+            `}
+          />
+
+          <span className="flex-1 truncate">
+            {selected.label}
+          </span>
+
+          <svg
+            aria-hidden="true"
+            className={`
+              h-3.5 w-3.5 shrink-0
+              transition-transform duration-200
+              ${open ? "rotate-180 text-accent" : "text-muted"}
+            `}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m7 10 5 5 5-5" />
+          </svg>
+        </div>
+
+        {/* MENU */}
+
+        <ul
+          id={listboxId}
+          role="listbox"
+          aria-labelledby={labelId}
+          onMouseDown={(event) => event.preventDefault()}
+          className={`
+            absolute left-0 top-full z-30
+            mt-2 w-full
+            origin-top
+            rounded-lg
+            border border-surface-border
+            bg-surface-card
+            p-1
+            shadow-[0_12px_30px_rgba(0,0,0,0.28)]
+            transition-all duration-150 ease-out
+            ${
+              open
+                ? "visible translate-y-0 scale-100 opacity-100"
+                : "invisible -translate-y-1 scale-[0.98] opacity-0"
+            }
+          `}
+        >
+          {SEVERITY_OPTIONS.map((option, index) => {
+            const isSelected = index === selectedIndex
+            const isActive = open && index === activeIndex
+            const count = counts[option.value] ?? 0
+
+            return (
+              <li key={option.value} role="none">
+                <div
+                  id={optionId(index)}
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onClick={() => choose(index)}
+                  className={`
+                    relative
+                    flex h-9
+                    cursor-pointer
+                    items-center
+                    gap-2.5
+                    rounded-md
+                    pl-3 pr-2.5
+                    text-xs sm:text-sm
+                    transition-colors duration-150
+                    ${isActive ? "bg-accent/[0.08]" : ""}
+                    ${
+                      isSelected
+                        ? "font-semibold text-accent"
+                        : count === 0
+                          ? "text-muted"
+                          : "text-foreground/90"
+                    }
+                  `}
+                >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-accent"
+                    />
+                  )}
+
+                  <span
+                    aria-hidden="true"
+                    className={`
+                      h-1.5 w-1.5 shrink-0
+                      rounded-full
+                      bg-current
+                      ${option.tone}
+                    `}
+                  />
+
+                  <span className="flex-1 truncate">
+                    {option.label}
+                  </span>
+
+                  <span className="
+                    text-xs
+                    font-medium
+                    tabular-nums
+                    text-muted
+                  ">
+                    {count}
+                  </span>
+                </div>
+
+                {/* Divider between "All" and the individual severities */}
+                {index === 0 && (
+                  <div
+                    aria-hidden="true"
+                    className="mx-2 my-1 h-px bg-surface-border"
+                  />
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* FINDINGS LIST                                                       */
+/* ------------------------------------------------------------------ */
 
 export default function FindingsList({ findings }: { findings: any[] }) {
   const [visibleCount, setVisibleCount] = useState(10)
   const [severityFilter, setSeverityFilter] = useState("All")
 
-  const normalizeSeverity = (severity?: string) => {
-    return severity?.trim().toLowerCase() || ""
-  }
+  const severityCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: findings.length }
+
+    for (const option of SEVERITY_OPTIONS) {
+      if (option.value === "All") continue
+
+      counts[option.value] = findings.filter(
+        (f: any) =>
+          normalizeSeverity(f.severity) === normalizeSeverity(option.value)
+      ).length
+    }
+
+    return counts
+  }, [findings])
 
   const filteredFindings =
     severityFilter === "All"
@@ -57,52 +388,52 @@ export default function FindingsList({ findings }: { findings: any[] }) {
     <main className="w-full min-h-screen bg-transparent text-foreground px-4 sm:px-6 py-10 sm:py-14 animate-fadeIn">
       <div className="max-w-6xl mx-auto">
 
-  {/* HEADING — BOXED DESIGN */}
+        {/* HEADING — BOXED DESIGN */}
 
-<div className="flex justify-center mb-9 sm:mb-12">
-  <div className="
-    relative
-    w-full sm:w-auto
-    px-6 sm:px-8
-    py-4
-    rounded-xl
-    border border-surface-border
-    bg-surface/70
-    shadow-lg shadow-black/10
-    backdrop-blur-sm
-  ">
-    <div className="
-      absolute inset-0
-      rounded-xl
-      bg-accent/5
-      blur-xl
-      pointer-events-none
-    " />
+        <div className="flex justify-center mb-9 sm:mb-12">
+          <div className="
+            relative
+            w-full sm:w-auto
+            px-6 sm:px-8
+            py-4
+            rounded-xl
+            border border-surface-border
+            bg-surface/70
+            shadow-lg shadow-black/10
+            backdrop-blur-sm
+          ">
+            <div className="
+              absolute inset-0
+              rounded-xl
+              bg-accent/5
+              blur-xl
+              pointer-events-none
+            " />
 
-    <h1 className="
-      relative
-      font-hacker
-      text-lg sm:text-xl lg:text-2xl
-      font-semibold
-      tracking-normal
-      text-accent
-      text-center
-    ">
-      FINDINGS
-    </h1>
+            <h1 className="
+              relative
+              font-hacker
+              text-lg sm:text-xl lg:text-2xl
+              font-semibold
+              tracking-normal
+              text-accent
+              text-center
+            ">
+              FINDINGS
+            </h1>
 
-    <p className="
-      relative
-      mt-2
-      text-muted
-      text-[9px] sm:text-xs
-      text-center
-      tracking-[0.15em]
-    ">
-      SECURITY RESEARCH & VULNERABILITY DISCLOSURES
-    </p>
-  </div>
-</div>
+            <p className="
+              relative
+              mt-2
+              text-muted
+              text-[9px] sm:text-xs
+              text-center
+              tracking-[0.15em]
+            ">
+              SECURITY RESEARCH & VULNERABILITY DISCLOSURES
+            </p>
+          </div>
+        </div>
 
         {/* FILTER AND COUNT */}
 
@@ -111,80 +442,14 @@ export default function FindingsList({ findings }: { findings: any[] }) {
           {/* FILTER */}
 
           <div className="flex items-end justify-between gap-4 sm:block">
-            <div>
-              <label
-                htmlFor="severity"
-                className="
-                  mb-2 block
-                  text-[10px] sm:text-xs
-                  font-semibold
-                  uppercase
-                  tracking-[0.12em]
-                  text-muted
-                "
-              >
-                Filter by severity
-              </label>
-
-              <div className="relative w-[180px] sm:w-56">
-                <select
-                  id="severity"
-                  value={severityFilter}
-                  onChange={(e) => {
-                    setSeverityFilter(e.target.value)
-                    setVisibleCount(10)
-                  }}
-                  className="
-                    h-10 sm:h-11
-                    w-full
-                    appearance-none
-                    rounded-lg
-                    border border-surface-border
-                    bg-surface
-                    pl-3 pr-9
-                    text-xs sm:text-sm
-                    font-medium
-                    text-foreground
-                    shadow-sm shadow-black/10
-                    outline-none
-                    cursor-pointer
-                    transition-all duration-200
-                    hover:border-accent/40
-                    hover:bg-surface-card
-                    focus:border-accent/70
-                    focus:ring-2
-                    focus:ring-accent/15
-                    focus:bg-surface-card
-                    active:border-accent/70
-                  "
-                >
-                  <option value="All">All severities</option>
-                  <option value="High">High</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Low">Low</option>
-                </select>
-
-                <div className="
-                  pointer-events-none
-                  absolute inset-y-0 right-3
-                  flex items-center
-                  text-muted
-                  transition-colors
-                ">
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m7 10 5 5 5-5" />
-                  </svg>
-                </div>
-              </div>
-            </div>
+            <SeverityFilter
+              value={severityFilter}
+              counts={severityCounts}
+              onChange={(value) => {
+                setSeverityFilter(value)
+                setVisibleCount(10)
+              }}
+            />
 
             {/* MOBILE RESULT COUNT */}
 
@@ -599,7 +864,7 @@ export default function FindingsList({ findings }: { findings: any[] }) {
                   bg-surface
                   px-6 py-3
                   text-xs sm:text-sm
-                  font-semibold
+                  font-medium
                   text-foreground
                   transition-all duration-200
                   hover:-translate-y-0.5
