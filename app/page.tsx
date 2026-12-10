@@ -620,7 +620,7 @@ export default async function Home() {
             className="
               relative
               flex w-full max-w-2xl
-              items-start gap-3.5
+              items-start gap-3 sm:gap-3.5
               overflow-hidden
               rounded-xl
               border border-accent/15
@@ -641,18 +641,26 @@ export default async function Home() {
 
             <span className="
               mt-0.5
-              flex h-8 w-8 shrink-0
+              flex h-6 w-6 sm:h-8 sm:w-8 shrink-0
               items-center justify-center
-              rounded-lg
+              rounded-md sm:rounded-lg
               border border-accent/20
               bg-accent/10
               text-accent
             ">
-              <InformationCircleIcon className="h-[18px] w-[18px]" />
+              <InformationCircleIcon className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" />
             </span>
 
             <div className="min-w-0">
-              <p className="page-kicker">Notice</p>
+              <p className="
+                text-[10px] sm:text-[11px]
+                font-semibold
+                uppercase
+                tracking-[0.16em]
+                text-accent
+              ">
+                Notice
+              </p>
 
               <p className="
                 mt-1
