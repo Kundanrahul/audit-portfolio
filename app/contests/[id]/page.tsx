@@ -1,5 +1,5 @@
-
 import { notFound } from "next/navigation"
+import { TrophyIcon } from "@heroicons/react/24/outline"
 import { client } from "@/sanity/lib/client"
 import { contestByIdQuery } from "@/sanity/lib/queries"
 
@@ -38,6 +38,13 @@ function formatDate(date?: string) {
     month: "short",
     year: "numeric",
   })
+}
+
+// "21" becomes "#21"; anything that isn't a plain number is shown as-is
+function formatRank(rank: unknown) {
+  const value = String(rank ?? "").trim()
+  if (!value) return "-"
+  return /^\d+$/.test(value) ? `#${value}` : value
 }
 
 export default async function ContestDetail({
@@ -124,7 +131,7 @@ export default async function ContestDetail({
             text-2xl sm:text-3xl lg:text-4xl
             font-bold
             leading-tight
-            tracking-wide
+            tracking-tight
             text-foreground
             break-words
           ">
@@ -138,67 +145,74 @@ export default async function ContestDetail({
             bg-accent
           " />
 
-          {/* CONTEST DETAILS */}
+          {/* CONTEST DETAILS — three equal columns on every screen size */}
 
           <div className="
-            mt-6
-            flex flex-wrap
-            items-center
-            justify-center
-            gap-x-8 gap-y-4
+            mx-auto mt-6
+            grid max-w-lg grid-cols-3
+            divide-x divide-surface-border
           ">
 
             {/* PLATFORM */}
 
-            <div className="text-center">
+            <div className="px-2 text-center">
               <p className="
-                text-[10px]
+                text-[9px] sm:text-[10px]
                 uppercase
-                tracking-[0.15em]
+                tracking-[0.12em] sm:tracking-[0.15em]
                 text-muted
               ">
                 Platform
               </p>
 
-              <p className="mt-1 text-sm font-medium text-foreground">
+              <p className="
+                mt-1.5
+                flex h-6 items-center justify-center
+                truncate
+                text-sm font-medium
+                text-foreground
+              ">
                 {contest.platform || "-"}
               </p>
             </div>
 
-            <div className="hidden sm:block h-8 w-px bg-surface-border" />
-
             {/* CONTEST DATE */}
 
-            <div className="text-center">
+            <div className="px-2 text-center">
               <p className="
-                text-[10px]
+                text-[9px] sm:text-[10px]
                 uppercase
-                tracking-[0.15em]
+                tracking-[0.12em] sm:tracking-[0.15em]
                 text-muted
               ">
                 Date
               </p>
 
-              <p className="mt-1 text-sm font-medium text-foreground">
+              <p className="
+                mt-1.5
+                flex h-6 items-center justify-center
+                whitespace-nowrap
+                text-sm font-medium
+                text-foreground
+              ">
                 {formatDate(contest.date)}
               </p>
             </div>
 
-            <div className="hidden sm:block h-8 w-px bg-surface-border" />
-
             {/* TOTAL FINDINGS */}
 
-            <div className="text-center">
+            <div className="px-2 text-center">
               <p className="
-                text-[10px]
+                whitespace-nowrap
+                text-[9px] sm:text-[10px]
                 uppercase
-                tracking-[0.15em]
+                tracking-[0.12em] sm:tracking-[0.15em]
                 text-muted
               ">
                 Total findings
               </p>
 
-              <div className="mt-2 flex justify-center">
+              <div className="mt-1.5 flex h-6 items-center justify-center">
                 <p className="
                   flex h-6 w-fit min-w-[34px]
                   items-center justify-center
@@ -206,11 +220,9 @@ export default async function ContestDetail({
                   border border-violet-400/25
                   bg-violet-400/[0.08]
                   px-2
-                  font-hacker
                   text-xs
-                  font-bold
+                  font-semibold
                   leading-none
-                  tracking-tight
                   tabular-nums
                   text-violet-300
                   shadow-[0_0_12px_rgba(167,139,250,0.05)]
@@ -228,31 +240,33 @@ export default async function ContestDetail({
 
       <section className="mt-10 sm:mt-14">
 
-        <div className="mb-6 flex items-center justify-between gap-4">
+        <div className="mb-6">
 
-          <div className="space-y-3">
+          <h2 className="
+            flex items-center gap-3
+            text-sm sm:text-base
+            font-semibold
+            uppercase
+            tracking-[0.16em]
+            text-accent
+          ">
+            <span
+              aria-hidden="true"
+              className="h-[2px] w-6 rounded-full bg-accent"
+            />
+            Audit Findings
+          </h2>
 
-            <h2 className="
-              font-hacker
-              text-lg sm:text-xl lg:text-2xl
-              font-semibold
-              tracking-normal
-              text-accent
-            ">
-              AUDIT FINDINGS
-            </h2>
-
-            <p className="
-              text-[10px] sm:text-xs
-              leading-relaxed
-              tracking-[0.12em]
-              uppercase
-              text-muted
-            ">
-              Reported vulnerabilities
-            </p>
-
-          </div>
+          <p className="
+            mt-2 pl-9
+            text-[10px] sm:text-xs
+            leading-relaxed
+            tracking-[0.12em]
+            uppercase
+            text-muted
+          ">
+            Reported vulnerabilities
+          </p>
 
         </div>
 
@@ -304,7 +318,7 @@ export default async function ContestDetail({
                     <div className="min-w-0 flex flex-col items-center text-center">
 
                       <p className="
-                        mb-1
+                        mb-1.5
                         text-[9px]
                         font-semibold
                         uppercase
@@ -316,21 +330,22 @@ export default async function ContestDetail({
 
                       <span className="
                         inline-flex
-                        h-6 min-w-[34px]
-                        items-center justify-center
+                        h-7
+                        items-center
+                        gap-1.5
                         rounded-md
                         border border-accent/25
                         bg-accent/[0.07]
                         px-2
                         text-xs
-                        font-bold
+                        font-semibold
                         leading-none
-                        tracking-tight
                         tabular-nums
                         text-accent
                         shadow-[0_0_12px_rgba(85,185,213,0.05)]
                       ">
-                        {protocol.protocolName}
+                        <TrophyIcon className="h-3.5 w-3.5 text-accent/70" />
+                        {formatRank(protocol.protocolName)}
                       </span>
 
                     </div>
@@ -406,7 +421,7 @@ export default async function ContestDetail({
                         {findings.map((f: any) => (
                           <article
                             key={f._key}
-                            className="space-y-3 px-4 py-4"
+                            className="space-y-3 px-4 py-5"
                           >
 
                             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -471,7 +486,7 @@ export default async function ContestDetail({
 
                               <div className="col-span-2 min-w-0">
                                 <p className="text-[9px] uppercase tracking-wider text-muted">
-                                  Contest
+                                  Stack
                                 </p>
 
                                 <p className="mt-1 truncate text-xs text-foreground/80">
@@ -542,7 +557,7 @@ export default async function ContestDetail({
                               </th>
 
                               <th className="px-5 py-4 font-semibold">
-                                Contest
+                                Stack
                               </th>
 
                               <th className="px-5 py-4 font-semibold">
