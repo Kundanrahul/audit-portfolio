@@ -230,7 +230,7 @@ export default async function ContestDetail({
     uppercase
     text-muted
   ">
-    Reported vulnerabilities organized by protocol.
+    Reported vulnerabilities
   </p>
 </div>
 
