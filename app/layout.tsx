@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next"
 import { Inter, Share_Tech_Mono } from "next/font/google"
 import { SiLinkedin } from "react-icons/si"
@@ -18,11 +17,34 @@ const hackerFont = Share_Tech_Mono({
   display: "swap",
 })
 
+const SITE_TITLE = "0xrox | Web3 Security Researcher | Protocol Engineer"
+const SITE_DESCRIPTION =
+  "Transparent, reproducible smart contract audits with actionable findings and proofs of concept."
+
 export const metadata: Metadata = {
-  title: "0xrox | Web3 Security Researcher | Protocol Engineer",
-  description:
-    "Transparent, reproducible smart contract audits with actionable findings and proofs of concept.",
-  icons: { icon: "/rox.png" },
+  metadataBase: new URL("https://0xrox.xyz"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+
+  // Link previews (WhatsApp, LinkedIn, Discord, Telegram, Slack…)
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "0xrox",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/rox.png", width: 847, height: 722, alt: "0xrox" }],
+  },
+
+  // Link previews on X / Twitter
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/rox.png"],
+  },
+
+  // Tab icons now come from app/favicon.ico, app/icon.tsx and app/apple-icon.tsx
 }
 
 export default function RootLayout({
