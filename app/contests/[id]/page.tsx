@@ -322,7 +322,6 @@ export default async function ContestDetail({
                         border border-accent/25
                         bg-accent/[0.07]
                         px-2
-                        font-hacker
                         text-xs
                         font-bold
                         leading-none
