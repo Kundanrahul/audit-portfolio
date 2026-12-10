@@ -138,6 +138,8 @@ export default async function ContestDetail({
             bg-accent
           " />
 
+          {/* CONTEST DETAILS */}
+
           <div className="
             mt-6
             flex flex-wrap
@@ -145,6 +147,8 @@ export default async function ContestDetail({
             justify-center
             gap-x-8 gap-y-4
           ">
+
+            {/* PLATFORM */}
 
             <div className="text-center">
               <p className="
@@ -163,39 +167,61 @@ export default async function ContestDetail({
 
             <div className="hidden sm:block h-8 w-px bg-surface-border" />
 
-<div className="text-center">
-  <p className="
-    text-[10px]
-    uppercase
-    tracking-[0.15em]
-    text-muted
-  ">
-    Total findings
-  </p>
+            {/* CONTEST DATE */}
 
-  <div className="mt-2 flex justify-center">
-    <p className="
-      flex h-7 w-fit min-w-[34px]
-      items-center justify-center
-      rounded-md
-      border border-violet-400/25
-      bg-violet-400/[0.08]
-      px-2
-      font-hacker
-      text-xs
-      font-bold
-      leading-none
-      tracking-tight
-      tabular-nums
-      text-violet-300
-      shadow-[0_0_12px_rgba(167,139,250,0.05)]
-    ">
-      {totalFindings}
-    </p>
+            <div className="text-center">
+              <p className="
+                text-[10px]
+                uppercase
+                tracking-[0.15em]
+                text-muted
+              ">
+                Date
+              </p>
+
+              <p className="mt-1 text-sm font-medium text-foreground">
+                {formatDate(contest.date)}
+              </p>
+            </div>
+
+            <div className="hidden sm:block h-8 w-px bg-surface-border" />
+
+            {/* TOTAL FINDINGS */}
+
+            <div className="text-center">
+              <p className="
+                text-[10px]
+                uppercase
+                tracking-[0.15em]
+                text-muted
+              ">
+                Total findings
+              </p>
+
+              <div className="mt-2 flex justify-center">
+                <p className="
+                  flex h-6 w-fit min-w-[34px]
+                  items-center justify-center
+                  rounded-md
+                  border border-violet-400/25
+                  bg-violet-400/[0.08]
+                  px-2
+                  font-hacker
+                  text-xs
+                  font-bold
+                  leading-none
+                  tracking-tight
+                  tabular-nums
+                  text-violet-300
+                  shadow-[0_0_12px_rgba(167,139,250,0.05)]
+                ">
+                  {totalFindings}
+                </p>
+              </div>
+            </div>
+
+          </div>
         </div>
-       </div>
-    </div>
-  </div>
       </section>
 
       {/* PROTOCOL SECTIONS */}
@@ -204,27 +230,29 @@ export default async function ContestDetail({
 
         <div className="mb-6 flex items-center justify-between gap-4">
 
-   <div className="space-y-3">
-  <h2 className="
-    font-hacker
-    text-lg sm:text-xl lg:text-2xl
-    font-semibold
-    tracking-normal
-    text-accent
-  ">
-    AUDIT FINDINGS
-  </h2>
+          <div className="space-y-3">
 
-  <p className="
-    text-[10px] sm:text-xs
-    leading-relaxed
-    tracking-[0.12em]
-    uppercase
-    text-muted
-  ">
-    Reported vulnerabilities
-  </p>
-</div>
+            <h2 className="
+              font-hacker
+              text-lg sm:text-xl lg:text-2xl
+              font-semibold
+              tracking-normal
+              text-accent
+            ">
+              AUDIT FINDINGS
+            </h2>
+
+            <p className="
+              text-[10px] sm:text-xs
+              leading-relaxed
+              tracking-[0.12em]
+              uppercase
+              text-muted
+            ">
+              Reported vulnerabilities
+            </p>
+
+          </div>
 
         </div>
 
@@ -238,9 +266,11 @@ export default async function ContestDetail({
                 high: findings.filter(
                   (f: any) => f.severity?.toLowerCase() === "high"
                 ).length,
+
                 medium: findings.filter(
                   (f: any) => f.severity?.toLowerCase() === "medium"
                 ).length,
+
                 low: findings.filter(
                   (f: any) => f.severity?.toLowerCase() === "low"
                 ).length,
@@ -269,39 +299,47 @@ export default async function ContestDetail({
                     px-4 py-4 sm:px-6
                   ">
 
-<div className="min-w-0 flex flex-col items-center text-center">
-  <p className="
-    mb-1
-    text-[9px]
-    font-semibold
-    uppercase
-    tracking-[0.17em]
-    text-muted
-  ">
-    Contest Rank
-  </p>
+                    {/* CONTEST RANK */}
 
-  <span className="
-    inline-flex
-    h-7 min-w-[34px]
-    items-center justify-center
-    rounded-md
-    border border-accent/25
-    bg-accent/[0.07]
-    px-2
-    font-hacker
-    text-xs
-    font-bold
-    leading-none
-    tracking-tight
-    tabular-nums
-    text-accent
-    shadow-[0_0_12px_rgba(85,185,213,0.05)]
-  ">
-    {protocol.protocolName}
-  </span>
-</div>
+                    <div className="min-w-0 flex flex-col items-center text-center">
+
+                      <p className="
+                        mb-1
+                        text-[9px]
+                        font-semibold
+                        uppercase
+                        tracking-[0.17em]
+                        text-muted
+                      ">
+                        Contest Rank
+                      </p>
+
+                      <span className="
+                        inline-flex
+                        h-6 min-w-[34px]
+                        items-center justify-center
+                        rounded-md
+                        border border-accent/25
+                        bg-accent/[0.07]
+                        px-2
+                        font-hacker
+                        text-xs
+                        font-bold
+                        leading-none
+                        tracking-tight
+                        tabular-nums
+                        text-accent
+                        shadow-[0_0_12px_rgba(85,185,213,0.05)]
+                      ">
+                        {protocol.protocolName}
+                      </span>
+
+                    </div>
+
+                    {/* SEVERITY COUNTS */}
+
                     <div className="flex shrink-0 items-center gap-2">
+
                       {severityCounts.high > 0 && (
                         <span className="
                           rounded-md
@@ -346,6 +384,7 @@ export default async function ContestDetail({
                           {severityCounts.low}L
                         </span>
                       )}
+
                     </div>
 
                   </div>
@@ -360,6 +399,7 @@ export default async function ContestDetail({
                     </div>
                   ) : (
                     <>
+
                       {/* MOBILE FINDING CARDS */}
 
                       <div className="divide-y divide-surface-border md:hidden">
@@ -414,6 +454,7 @@ export default async function ContestDetail({
                                 <p className="text-[9px] uppercase tracking-wider text-muted">
                                   Platform
                                 </p>
+
                                 <p className="mt-1 truncate text-xs text-foreground/80">
                                   {f.platform || "-"}
                                 </p>
@@ -423,6 +464,7 @@ export default async function ContestDetail({
                                 <p className="text-[9px] uppercase tracking-wider text-muted">
                                   Protocol
                                 </p>
+
                                 <p className="mt-1 truncate text-xs text-foreground/80">
                                   {f.protocol || "-"}
                                 </p>
@@ -432,6 +474,7 @@ export default async function ContestDetail({
                                 <p className="text-[9px] uppercase tracking-wider text-muted">
                                   Contest
                                 </p>
+
                                 <p className="mt-1 truncate text-xs text-foreground/80">
                                   {f.contest || "-"}
                                 </p>
@@ -595,6 +638,7 @@ export default async function ContestDetail({
                         </table>
 
                       </div>
+
                     </>
                   )}
 
