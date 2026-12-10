@@ -113,14 +113,15 @@ export default function Navbar() {
           className="
             mx-auto
             flex
+            h-14 md:h-auto
             max-w-6xl
             items-center
             justify-between
             px-4 sm:px-6
-            py-3 sm:py-3.5
+            md:py-3.5
           "
         >
-          {/* BRAND */}
+          {/* BRAND — plain on mobile, boxed on desktop (unchanged) */}
 
           <Link
             href="/"
@@ -128,27 +129,30 @@ export default function Navbar() {
             className="
               group
               flex items-center gap-2.5
-              rounded-xl
-              border border-surface-border
-              bg-surface/80
-              px-3 py-2
+              rounded-lg md:rounded-xl
+              md:border md:border-surface-border
+              md:bg-surface/80
+              md:px-3 md:py-2
               transition-all duration-300
-              hover:border-accent/50
-              hover:bg-surface-card
-              hover:shadow-lg hover:shadow-accent/5
+              md:hover:border-accent/50
+              md:hover:bg-surface-card
+              md:hover:shadow-lg md:hover:shadow-accent/5
             "
           >
             <div
               className="
                 relative
-                w-8 h-8 sm:w-9 sm:h-9
+                w-8 h-8 md:w-9 md:h-9
                 shrink-0
                 overflow-hidden
                 rounded-full
-                border border-accent/30
+                ring-1 ring-accent/30 ring-offset-2 ring-offset-background
+                md:ring-0 md:ring-offset-0
+                md:border md:border-accent/30
                 transition-all duration-300
-                group-hover:border-accent/70
-                group-hover:scale-105
+                group-hover:ring-accent/70
+                md:group-hover:border-accent/70
+                md:group-hover:scale-105
               "
             >
               <Image
@@ -162,7 +166,7 @@ export default function Navbar() {
 
             <span
               className="
-                text-sm sm:text-base
+                text-[15px] md:text-base
                 font-bold
                 tracking-wide
                 text-foreground
@@ -241,18 +245,18 @@ export default function Navbar() {
             className={`
               md:hidden
               flex items-center justify-center
-              w-10 h-10
-              rounded-xl
+              w-9 h-9
+              rounded-lg
               border
               transition-colors duration-300
               ${
                 isOpen
-                  ? "border-accent/40 text-accent"
-                  : "border-surface-border bg-surface/80 text-foreground hover:text-accent"
+                  ? "border-accent/40 bg-accent/10 text-accent"
+                  : "border-surface-border bg-surface/70 text-foreground/80 hover:text-accent"
               }
             `}
           >
-            <span aria-hidden="true" className="relative block h-2.5 w-[18px]">
+            <span aria-hidden="true" className="relative block h-2 w-4">
               <span
                 className={`
                   absolute left-0
@@ -281,143 +285,118 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* MOBILE MENU — drops down from the header */}
+        {/* MOBILE MENU — small floating card under the menu button */}
 
         <div
           id="mobile-navigation"
           aria-hidden={!isOpen}
           className={`
             md:hidden
-            absolute inset-x-0 top-full
-            border-b border-surface-border/80
-            bg-background
-            shadow-xl shadow-black/40
-            transition-all duration-300 ease-out
+            absolute right-3 sm:right-5 top-[calc(100%+0.5rem)]
+            w-56
+            origin-top-right
+            rounded-2xl
+            border border-surface-border
+            bg-surface-card
+            p-1.5
+            shadow-2xl shadow-black/60
+            transition-all duration-200 ease-out
             ${
               isOpen
-                ? "visible translate-y-0 opacity-100"
-                : "invisible -translate-y-1 opacity-0 pointer-events-none"
+                ? "visible scale-100 opacity-100"
+                : "invisible scale-95 opacity-0 pointer-events-none"
             }
           `}
         >
-          <div className="mx-auto max-w-6xl px-4 pt-3 pb-4 sm:px-6">
+          <ul className="space-y-0.5">
+            {navItems.map((item) => {
+              const active = isActive(item.href)
+              const Icon = item.icon
 
-            <ul className="flex flex-col gap-2">
-              {navItems.map((item, index) => {
-                const active = isActive(item.href)
-
-                return (
-                  <li
-                    key={item.href}
-                    style={{
-                      transitionDelay: isOpen ? `${50 + index * 40}ms` : "0ms",
-                    }}
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={active ? "page" : undefined}
+                    tabIndex={isOpen ? 0 : -1}
                     className={`
-                      transition-all duration-300 ease-out
-                      ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"}
+                      flex items-center gap-3
+                      rounded-xl
+                      px-3 py-2.5
+                      text-sm font-medium
+                      transition-colors duration-200
+                      ${
+                        active
+                          ? "bg-accent/10 text-accent"
+                          : "text-foreground/75 hover:bg-white/[0.04] hover:text-foreground active:bg-white/[0.06]"
+                      }
                     `}
                   >
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={active ? "page" : undefined}
-                      tabIndex={isOpen ? 0 : -1}
-                      className={`
-                        flex items-center justify-between
-                        rounded-xl
-                        border
-                        px-4 py-3.5
-                        text-[13px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.14em]
-                        transition-colors duration-200
-                        ${
-                          active
-                            ? "border-accent/30 bg-accent/[0.06] text-accent"
-                            : "border-surface-border/70 bg-white/[0.015] text-foreground/70 hover:border-surface-border hover:bg-white/[0.03] hover:text-foreground active:bg-white/[0.04]"
-                        }
-                      `}
-                    >
-                      {item.name}
+                    <Icon className="h-[18px] w-[18px] shrink-0" />
 
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="
-                            h-1.5 w-1.5
-                            rounded-full
-                            bg-accent
-                            shadow-[0_0_8px_rgba(85,185,213,0.7)]
-                          "
-                        />
-                      )}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+                    <span className="flex-1">{item.name}</span>
 
-            {/* CONTACT */}
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="
+                          h-1.5 w-1.5
+                          rounded-full
+                          bg-accent
+                          shadow-[0_0_8px_rgba(85,185,213,0.7)]
+                        "
+                      />
+                    )}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
 
-            <div
-              style={{ transitionDelay: isOpen ? "170ms" : "0ms" }}
-              className={`
-                mt-3
-                flex items-center gap-2
-                border-t border-surface-border/60
-                pt-3
-                transition-all duration-300 ease-out
-                ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"}
-              `}
+          <div aria-hidden="true" className="mx-2 my-1.5 h-px bg-surface-border/80" />
+
+          {/* CONTACT */}
+
+          <div className="flex items-center gap-1">
+            <a
+              href={CONTACT_EMAIL}
+              tabIndex={isOpen ? 0 : -1}
+              className="
+                flex flex-1 items-center gap-3
+                rounded-xl
+                px-3 py-2.5
+                text-sm font-medium
+                text-muted
+                transition-colors duration-200
+                hover:bg-white/[0.04]
+                hover:text-accent
+                active:bg-white/[0.06]
+              "
             >
-              <a
-                href={CONTACT_EMAIL}
-                tabIndex={isOpen ? 0 : -1}
-                className="
-                  inline-flex
-                  h-10 flex-1
-                  items-center justify-center
-                  gap-2
-                  rounded-lg
-                  border border-surface-border
-                  text-xs
-                  font-semibold
-                  uppercase
-                  tracking-[0.14em]
-                  text-muted
-                  transition-colors duration-200
-                  hover:border-accent/40
-                  hover:text-accent
-                  active:bg-white/[0.03]
-                "
-              >
-                <EnvelopeIcon className="h-4 w-4" />
-                Reach out
-              </a>
+              <EnvelopeIcon className="h-[18px] w-[18px] shrink-0" />
+              Reach out
+            </a>
 
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={isOpen ? 0 : -1}
-                aria-label="Visit 0xrox on LinkedIn"
-                className="
-                  inline-flex
-                  h-10 w-10 shrink-0
-                  items-center justify-center
-                  rounded-lg
-                  border border-surface-border
-                  text-muted
-                  transition-colors duration-200
-                  hover:border-accent/40
-                  hover:text-accent
-                  active:bg-white/[0.03]
-                "
-              >
-                <LinkedInIcon className="h-4 w-4" />
-              </a>
-            </div>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isOpen ? 0 : -1}
+              aria-label="Visit 0xrox on LinkedIn"
+              className="
+                flex h-10 w-10 shrink-0
+                items-center justify-center
+                rounded-xl
+                text-muted
+                transition-colors duration-200
+                hover:bg-white/[0.04]
+                hover:text-accent
+                active:bg-white/[0.06]
+              "
+            >
+              <LinkedInIcon className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </header>
@@ -430,7 +409,7 @@ export default function Navbar() {
         className={`
           md:hidden
           fixed inset-0
-          bg-black/40
+          bg-black/30
           transition-opacity duration-300
           ${
             isOpen
