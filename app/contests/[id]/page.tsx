@@ -163,45 +163,37 @@ export default async function ContestDetail({
 
             <div className="hidden sm:block h-8 w-px bg-surface-border" />
 
-            <div className="text-center">
-              <p className="
-                text-[10px]
-                uppercase
-                tracking-[0.15em]
-                text-muted
-              ">
-                Contest date
-              </p>
+<div className="text-center">
+  <p className="
+    text-[10px]
+    uppercase
+    tracking-[0.15em]
+    text-muted
+  ">
+    Total findings
+  </p>
 
-              <p className="mt-1 text-sm font-medium text-foreground">
-                {formatDate(contest.date)}
-              </p>
-            </div>
-
-            <div className="hidden sm:block h-8 w-px bg-surface-border" />
-
-            <div className="text-center">
-              <p className="
-                text-[10px]
-                uppercase
-                tracking-[0.15em]
-                text-muted
-              ">
-                Total findings
-              </p>
-
-              <p className="
-                mt-1
-                text-sm
-                font-semibold
-                tabular-nums
-                text-accent
-              ">
-                {totalFindings}
-              </p>
-            </div>
-
-          </div>
+  <div className="mt-2 flex justify-center">
+    <p className="
+      flex h-7 w-fit min-w-[34px]
+      items-center justify-center
+      rounded-md
+      border border-violet-400/25
+      bg-violet-400/[0.08]
+      px-2
+      font-hacker
+      text-xs
+      font-bold
+      leading-none
+      tracking-tight
+      tabular-nums
+      text-violet-300
+      shadow-[0_0_12px_rgba(167,139,250,0.05)]
+    ">
+      {totalFindings}
+    </p>
+  </div>
+</div>
 
         </div>
       </section>
@@ -277,39 +269,38 @@ export default async function ContestDetail({
                     px-4 py-4 sm:px-6
                   ">
 
-                    <div className="min-w-0">
-                      <p className="
-                        mb-1
-                        text-[9px]
-                        font-semibold
-                        uppercase
-                        tracking-[0.17em]
-                        text-muted
-                      ">
-                        Contest Rank
-                      </p>
+<div className="min-w-0 flex flex-col items-center text-center">
+  <p className="
+    mb-1
+    text-[9px]
+    font-semibold
+    uppercase
+    tracking-[0.17em]
+    text-muted
+  ">
+    Contest Rank
+  </p>
 
-<span className="
-  inline-flex
-  min-w-[38px] h-8
-  items-center justify-center
-  rounded-lg
-  border border-accent/25
-  bg-accent/[0.07]
-  px-2.5
-  font-hacker
-  text-sm sm:text-base
-  font-bold
-  leading-none
-  tracking-tight
-  tabular-nums
-  text-accent
-  shadow-[0_0_12px_rgba(85,185,213,0.05)]
-">
-  {protocol.protocolName}
-</span>
-                    </div>
-
+  <span className="
+    inline-flex
+    h-7 min-w-[34px]
+    items-center justify-center
+    rounded-md
+    border border-accent/25
+    bg-accent/[0.07]
+    px-2
+    font-hacker
+    text-xs
+    font-bold
+    leading-none
+    tracking-tight
+    tabular-nums
+    text-accent
+    shadow-[0_0_12px_rgba(85,185,213,0.05)]
+  ">
+    {protocol.protocolName}
+  </span>
+</div>
                     <div className="flex shrink-0 items-center gap-2">
                       {severityCounts.high > 0 && (
                         <span className="
