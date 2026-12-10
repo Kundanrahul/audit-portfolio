@@ -1,8 +1,32 @@
-
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRightIcon, ShieldCheckIcon } from "@heroicons/react/24/outline"
+import {
+  ArrowRightIcon,
+  ShieldCheckIcon,
+  TrophyIcon,
+} from "@heroicons/react/24/outline"
+
+// "26" becomes "#26"; anything that isn't a plain number is shown as-is
+function formatRank(rank: unknown) {
+  const value = String(rank ?? "").trim()
+  if (!value) return "-"
+  return /^\d+$/.test(value) ? `#${value}` : value
+}
+
+// "Jan 2026", or "" if the date is missing or invalid
+function formatMonthYear(date?: string) {
+  if (!date) return ""
+
+  const parsedDate = new Date(date)
+
+  if (Number.isNaN(parsedDate.getTime())) return ""
+
+  return parsedDate.toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+  })
+}
 
 export default function ContestsList({
   initialContests,
@@ -42,7 +66,6 @@ export default function ContestsList({
         gap-5
         sm:grid-cols-2
         lg:grid-cols-3
-        xl:grid-cols-3
       ">
 
         {initialContests.map((contest: any) => {
@@ -53,6 +76,19 @@ export default function ContestsList({
               total + (protocol.findings?.length || 0),
             0
           )
+
+          // First letter of the contest name, used as its badge
+          const initial =
+            String(contest.name ?? "")
+              .match(/[a-z0-9]/i)?.[0]
+              ?.toUpperCase() ?? ""
+
+          // Platform and month when the query provides them,
+          // otherwise the original "Security contest" label
+          const meta =
+            [contest.platform, formatMonthYear(contest.date)]
+              .filter(Boolean)
+              .join(" · ") || "Security contest"
 
           return (
             <Link
@@ -90,45 +126,44 @@ export default function ContestsList({
                 group-hover:scale-x-100
               " />
 
-              {/* CARD HEADER */}
+              {/* CARD HEADER — badge + name side by side */}
 
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3.5">
 
                 <div className="
-                  flex h-10 w-10 shrink-0
+                  flex h-11 w-11 shrink-0
                   items-center justify-center
                   rounded-xl
                   border border-accent/20
                   bg-accent/10
+                  text-base
+                  font-bold
                   text-accent
                   transition-all duration-300
                   group-hover:border-accent/40
                   group-hover:bg-accent/15
                 ">
-                  <ShieldCheckIcon className="h-5 w-5" />
+                  {initial || <ShieldCheckIcon className="h-5 w-5" />}
                 </div>
 
-              </div>
+                <div className="min-w-0">
+                  <h2 className="
+                    truncate
+                    text-lg sm:text-xl
+                    font-semibold
+                    leading-snug
+                    tracking-tight
+                    text-foreground
+                    transition-colors duration-300
+                    group-hover:text-accent
+                  ">
+                    {contest.name}
+                  </h2>
 
-              {/* CONTEST NAME */}
-
-              <div className="mt-5">
-
-                <h2 className="
-                  text-lg sm:text-xl
-                  font-semibold
-                  leading-snug
-                  tracking-wide
-                  text-foreground
-                  transition-colors duration-300
-                  group-hover:text-accent
-                ">
-                  {contest.name}
-                </h2>
-
-                <p className="mt-2 text-xs text-muted">
-                  Security contest
-                </p>
+                  <p className="mt-0.5 truncate text-xs text-muted">
+                    {meta}
+                  </p>
+                </div>
 
               </div>
 
@@ -136,7 +171,7 @@ export default function ContestsList({
 
               <div className="my-5 h-px w-full bg-surface-border" />
 
-              {/* PROTOCOLS */}
+              {/* CONTEST RANK */}
 
               <div className="flex-1">
 
@@ -175,27 +210,25 @@ export default function ContestsList({
                           className="flex items-center justify-between gap-3"
                         >
 
-                       
-<span className="
-  inline-flex
-  min-w-[38px] h-8
-  items-center justify-center
-  rounded-lg
-  border border-accent/25
-  bg-accent/[0.07]
-  px-2.5
-  font-hacker
-  text-sm sm:text-base
-  font-bold
-  leading-none
-  tracking-tight
-  tabular-nums
-  text-accent
-  shadow-[0_0_12px_rgba(85,185,213,0.05)]
-">
-  {protocol.protocolName}
-</span>
-
+                          <span className="
+                            inline-flex
+                            h-8
+                            items-center
+                            gap-1.5
+                            rounded-lg
+                            border border-accent/25
+                            bg-accent/[0.07]
+                            px-2.5
+                            text-sm
+                            font-semibold
+                            leading-none
+                            tabular-nums
+                            text-accent
+                            shadow-[0_0_12px_rgba(85,185,213,0.05)]
+                          ">
+                            <TrophyIcon className="h-3.5 w-3.5 text-accent/70" />
+                            {formatRank(protocol.protocolName)}
+                          </span>
 
                           <div className="flex shrink-0 items-center gap-1.5">
                             {severityCounts.high > 0 && (
@@ -267,39 +300,42 @@ export default function ContestsList({
 
               <div className="
                 mt-6 pt-4
-                flex items-center justify-between
+                flex items-end justify-between
                 border-t border-surface-border
               ">
 
-<div>
-  <p className="text-[10px] uppercase tracking-wider text-muted">
-    Total findings
-  </p>
+                <div>
+                  <p className="
+                    text-[10px]
+                    font-semibold
+                    uppercase
+                    tracking-[0.16em]
+                    text-muted
+                  ">
+                    Total findings
+                  </p>
 
-  <div className="mt-2">
-    <p className="
-      flex h-8 w-fit min-w-[38px]
-      items-center justify-center
-      rounded-lg
-      border border-violet-400/25
-      bg-violet-400/[0.08]
-      px-2.5
-      font-hacker
-      text-sm sm:text-base
-      font-bold
-      leading-none
-      tracking-tight
-      tabular-nums
-      text-violet-300
-      shadow-[0_0_12px_rgba(167,139,250,0.05)]
-    ">
-      {totalFindings}
-    </p>
-  </div>
-</div>             
-           
+                  <p className="
+                    mt-2
+                    flex h-8 w-fit min-w-[38px]
+                    items-center justify-center
+                    rounded-lg
+                    border border-violet-400/25
+                    bg-violet-400/[0.08]
+                    px-2.5
+                    text-sm
+                    font-semibold
+                    leading-none
+                    tabular-nums
+                    text-violet-300
+                    shadow-[0_0_12px_rgba(167,139,250,0.05)]
+                  ">
+                    {totalFindings}
+                  </p>
+                </div>
+
                 <span className="
-                  inline-flex items-center gap-2
+                  inline-flex h-8 items-center gap-2
                   text-xs font-semibold
                   text-muted
                   transition-all duration-300
@@ -307,7 +343,7 @@ export default function ContestsList({
                   group-hover:text-accent
                 ">
                   Explore contest
-                  <ArrowUpRightIcon className="h-4 w-4" />
+                  <ArrowRightIcon className="h-4 w-4" />
                 </span>
 
               </div>
