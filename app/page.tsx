@@ -131,13 +131,13 @@ export default async function Home() {
           justify-center
           lg:justify-start
         ">
-          <div className="
-            w-[82%]
-            max-w-[340px]
-            sm:w-[60%]
-            sm:max-w-[400px]
-            lg:w-[90%]
-            lg:max-w-[440px]
+        <div className="
+            w-[72%]
+            max-w-[290px]
+            sm:w-[52%]
+            sm:max-w-[350px]
+            lg:w-[80%]
+            lg:max-w-[380px]
             animate-float
           ">
             <AnimatedSignature />
