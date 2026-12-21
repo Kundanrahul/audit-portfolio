@@ -9,6 +9,7 @@ import {
   DocumentTextIcon,
   TrophyIcon,
   EnvelopeIcon,
+  ChevronRightIcon,
 } from "@heroicons/react/24/outline"
 import roxAvatar from "../assets/rox.jpeg"
 
@@ -48,6 +49,9 @@ const CONTACT_EMAIL =
   "mailto:rahulkundan60@gmail.com?subject=An%20Opportunity%20for%200xrox&body=Hey%200xrox,"
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/rahul-kundan-63b4b3248/"
+
+// Mobile menu rows slide in one after another
+const ROW_DELAYS = ["delay-[70ms]", "delay-[110ms]", "delay-[150ms]", "delay-[190ms]"]
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -121,7 +125,7 @@ export default function Navbar() {
             md:py-3.5
           "
         >
-          {/* BRAND — plain on mobile, boxed on desktop (unchanged) */}
+          {/* BRAND — see-through glass box on mobile, boxed on desktop (unchanged) */}
 
           <Link
             href="/"
@@ -129,11 +133,13 @@ export default function Navbar() {
             className="
               group
               flex items-center gap-2.5
-              rounded-lg md:rounded-xl
-              md:border md:border-surface-border
-              md:bg-surface/80
-              md:px-3 md:py-2
+              h-10 md:h-auto
+              rounded-xl
+              border border-white/[0.08] md:border-surface-border
+              bg-white/[0.04] md:bg-surface/80
+              pl-1.5 pr-3 md:px-3 md:py-2
               transition-all duration-300
+              active:bg-white/[0.07]
               md:hover:border-accent/50
               md:hover:bg-surface-card
               md:hover:shadow-lg md:hover:shadow-accent/5
@@ -142,16 +148,13 @@ export default function Navbar() {
             <div
               className="
                 relative
-                w-8 h-8 md:w-9 md:h-9
+                w-7 h-7 md:w-9 md:h-9
                 shrink-0
                 overflow-hidden
                 rounded-full
-                ring-1 ring-accent/30 ring-offset-2 ring-offset-background
-                md:ring-0 md:ring-offset-0
-                md:border md:border-accent/30
+                border border-accent/30
                 transition-all duration-300
-                group-hover:ring-accent/70
-                md:group-hover:border-accent/70
+                group-hover:border-accent/70
                 md:group-hover:scale-105
               "
             >
@@ -166,7 +169,7 @@ export default function Navbar() {
 
             <span
               className="
-                text-[15px] md:text-base
+                text-sm md:text-base
                 font-bold
                 tracking-wide
                 text-foreground
@@ -233,7 +236,7 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* MOBILE MENU BUTTON — two lines that cross into an X */}
+          {/* MOBILE MENU BUTTON — three lines; the middle one fades and the others cross into an X */}
 
           <button
             ref={menuButtonRef}
@@ -245,18 +248,18 @@ export default function Navbar() {
             className={`
               md:hidden
               flex items-center justify-center
-              w-9 h-9
-              rounded-lg
+              w-10 h-10
+              rounded-xl
               border
               transition-colors duration-300
               ${
                 isOpen
                   ? "border-accent/40 bg-accent/10 text-accent"
-                  : "border-surface-border bg-surface/70 text-foreground/80 hover:text-accent"
+                  : "border-white/[0.08] bg-white/[0.04] text-foreground/80 hover:text-accent active:bg-white/[0.07]"
               }
             `}
           >
-            <span aria-hidden="true" className="relative block h-2 w-4">
+            <span aria-hidden="true" className="relative block h-3 w-[18px]">
               <span
                 className={`
                   absolute left-0
@@ -265,6 +268,17 @@ export default function Navbar() {
                   bg-current
                   transition-all duration-300
                   ${isOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}
+                `}
+              />
+              <span
+                className={`
+                  absolute left-0 top-1/2
+                  h-[1.5px] w-full
+                  -translate-y-1/2
+                  rounded-full
+                  bg-current
+                  transition-all duration-300
+                  ${isOpen ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"}
                 `}
               />
               <span
@@ -285,66 +299,149 @@ export default function Navbar() {
           </button>
         </nav>
 
-        {/* MOBILE MENU — small floating card under the menu button */}
+        {/* MOBILE MENU — glass card that springs out of the menu button */}
 
         <div
           id="mobile-navigation"
           aria-hidden={!isOpen}
           className={`
             md:hidden
-            absolute right-3 sm:right-5 top-[calc(100%+0.5rem)]
+            absolute right-3 sm:right-5 top-[calc(100%+0.75rem)]
             w-56
-            origin-top-right
-            rounded-2xl
-            border border-surface-border
-            bg-surface-card
+            origin-[calc(100%_-_24px)_-6px]
+            rounded-[18px] rounded-tr-xl
+            border border-white/[0.08]
+            bg-linear-to-b from-[#1C2025] to-[#15181C]
             p-1.5
-            shadow-2xl shadow-black/60
-            transition-all duration-200 ease-out
+            shadow-[0_0_0_1px_rgba(0,0,0,0.35),0_28px_60px_-14px_rgba(0,0,0,0.85)]
+            transition-[opacity,scale,translate,filter,visibility]
+            motion-reduce:transition-none
             ${
               isOpen
-                ? "visible scale-100 opacity-100"
-                : "invisible scale-95 opacity-0 pointer-events-none"
+                ? "visible translate-y-0 scale-100 opacity-100 blur-none duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+                : "invisible pointer-events-none -translate-y-1.5 scale-[0.92] opacity-0 blur-[3px] duration-150 ease-in"
             }
           `}
         >
-          <ul className="space-y-0.5">
-            {navItems.map((item) => {
+          {/* POINTER — a soft tail that points up to the menu button */}
+
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 22 7"
+            className="pointer-events-none absolute -top-[7px] right-3 h-[7px] w-[22px]"
+          >
+            <path
+              d="M0 6.5C4 6.5 6.5 4.2 8.4 2.3C9.8 0.9 12.2 0.9 13.6 2.3C15.5 4.2 18 6.5 22 6.5V7H0Z"
+              fill="#1C2025"
+              stroke="#1C2025"
+            />
+            <path
+              d="M0 6.5C4 6.5 6.5 4.2 8.4 2.3C9.8 0.9 12.2 0.9 13.6 2.3C15.5 4.2 18 6.5 22 6.5"
+              fill="none"
+              stroke="rgba(255,255,255,0.08)"
+            />
+          </svg>
+
+          {/* LIGHT — soft cyan glow under the pointer + a lit top edge */}
+
+          <span
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute -top-10 right-0
+              h-24 w-16
+              rounded-full
+              bg-accent/30
+              blur-2xl
+            "
+          />
+
+          <span
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute inset-x-6 top-0
+              h-px
+              bg-linear-to-r from-transparent via-white/20 to-transparent
+            "
+          />
+
+          <ul className="relative space-y-0.5">
+            {navItems.map((item, index) => {
               const active = isActive(item.href)
               const Icon = item.icon
 
               return (
-                <li key={item.href}>
+                <li
+                  key={item.href}
+                  className={`
+                    transition-[opacity,translate]
+                    motion-reduce:transition-none
+                    ${
+                      isOpen
+                        ? `translate-y-0 opacity-100 duration-300 ease-out ${ROW_DELAYS[index]}`
+                        : "-translate-y-1 opacity-0 duration-100 delay-0"
+                    }
+                  `}
+                >
                   <Link
                     href={item.href}
                     onClick={closeMenu}
                     aria-current={active ? "page" : undefined}
                     tabIndex={isOpen ? 0 : -1}
                     className={`
+                      group
                       flex items-center gap-3
                       rounded-xl
-                      px-3 py-2.5
+                      py-1.5 pl-1.5 pr-3
                       text-sm font-medium
-                      transition-colors duration-200
+                      transition-[background-color,color,scale] duration-200
+                      active:scale-[0.98]
                       ${
                         active
-                          ? "bg-accent/10 text-accent"
-                          : "text-foreground/75 hover:bg-white/[0.04] hover:text-foreground active:bg-white/[0.06]"
+                          ? "bg-linear-to-r from-accent/[0.14] via-accent/[0.05] to-transparent text-accent"
+                          : "text-foreground/80 hover:bg-white/[0.04] hover:text-foreground active:bg-white/[0.06]"
                       }
                     `}
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    <span
+                      className={`
+                        flex h-7 w-7 shrink-0
+                        items-center justify-center
+                        rounded-md
+                        border
+                        transition-colors duration-200
+                        ${
+                          active
+                            ? "border-accent/30 bg-accent/15 text-accent shadow-[0_0_14px_-3px_rgba(85,185,213,0.6)]"
+                            : "border-white/[0.06] bg-white/[0.03] text-foreground/55 group-hover:text-foreground"
+                        }
+                      `}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
 
                     <span className="flex-1">{item.name}</span>
 
-                    {active && (
+                    {active ? (
                       <span
                         aria-hidden="true"
                         className="
                           h-1.5 w-1.5
                           rounded-full
                           bg-accent
-                          shadow-[0_0_8px_rgba(85,185,213,0.7)]
+                          shadow-[0_0_0_3px_rgba(85,185,213,0.15),0_0_10px_rgba(85,185,213,0.9)]
+                        "
+                      />
+                    ) : (
+                      <ChevronRightIcon
+                        strokeWidth={2}
+                        className="
+                          h-3.5 w-3.5
+                          text-foreground/25
+                          transition-all duration-200
+                          group-hover:translate-x-0.5
+                          group-hover:text-foreground/60
                         "
                       />
                     )}
@@ -354,27 +451,64 @@ export default function Navbar() {
             })}
           </ul>
 
-          <div aria-hidden="true" className="mx-2 my-1.5 h-px bg-surface-border/80" />
+          <div
+            aria-hidden="true"
+            className="mx-2 my-1.5 h-px bg-linear-to-r from-transparent via-white/10 to-transparent"
+          />
 
           {/* CONTACT */}
 
-          <div className="flex items-center gap-1">
+          <div
+            className={`
+              relative
+              flex items-center gap-1.5
+              transition-[opacity,translate]
+              motion-reduce:transition-none
+              ${
+                isOpen
+                  ? `translate-y-0 opacity-100 duration-300 ease-out ${ROW_DELAYS[3]}`
+                  : "-translate-y-1 opacity-0 duration-100 delay-0"
+              }
+            `}
+          >
             <a
               href={CONTACT_EMAIL}
               tabIndex={isOpen ? 0 : -1}
               className="
-                flex flex-1 items-center gap-3
+                relative
+                flex h-10 flex-1
+                items-center justify-center gap-2
+                overflow-hidden
                 rounded-xl
-                px-3 py-2.5
-                text-sm font-medium
-                text-muted
-                transition-colors duration-200
-                hover:bg-white/[0.04]
-                hover:text-accent
-                active:bg-white/[0.06]
+                border border-accent/25
+                bg-linear-to-b from-accent/[0.16] to-accent/[0.06]
+                text-sm font-semibold
+                text-accent
+                shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]
+                transition-[border-color,color,scale] duration-200
+                hover:border-accent/45
+                hover:text-accent-hover
+                active:scale-[0.98]
               "
             >
-              <EnvelopeIcon className="h-[18px] w-[18px] shrink-0" />
+              {/* a soft shine sweeps across once the menu is open */}
+              <span
+                aria-hidden="true"
+                className={`
+                  pointer-events-none
+                  absolute inset-y-0 left-0
+                  w-1/2
+                  -skew-x-12
+                  bg-linear-to-r from-transparent via-white/20 to-transparent
+                  motion-reduce:hidden
+                  ${
+                    isOpen
+                      ? "translate-x-[260%] transition-[translate] duration-1000 ease-out delay-[420ms]"
+                      : "-translate-x-full"
+                  }
+                `}
+              />
+              <EnvelopeIcon className="h-4 w-4 shrink-0" />
               Reach out
             </a>
 
@@ -388,10 +522,13 @@ export default function Navbar() {
                 flex h-10 w-10 shrink-0
                 items-center justify-center
                 rounded-xl
+                border border-white/[0.08]
+                bg-white/[0.03]
                 text-muted
-                transition-colors duration-200
-                hover:bg-white/[0.04]
+                transition-[background-color,border-color,color,scale] duration-200
+                hover:border-accent/30
                 hover:text-accent
+                active:scale-[0.96]
                 active:bg-white/[0.06]
               "
             >
@@ -401,7 +538,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* BACKDROP — dims the page behind the open menu */}
+      {/* BACKDROP — dims and softly blurs the page behind the open menu */}
 
       <div
         aria-hidden="true"
@@ -409,12 +546,14 @@ export default function Navbar() {
         className={`
           md:hidden
           fixed inset-0
-          bg-black/30
-          transition-opacity duration-300
+          bg-black/40
+          backdrop-blur-[3px]
+          transition-[opacity,visibility] duration-300
+          motion-reduce:transition-none
           ${
             isOpen
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none"
+              ? "visible opacity-100 pointer-events-auto"
+              : "invisible opacity-0 pointer-events-none"
           }
         `}
       />
