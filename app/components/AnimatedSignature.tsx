@@ -163,8 +163,14 @@ function buildCss() {
   })
   // once the pen is done, settle on the complete letters
   css += `@keyframes sig-done{from{opacity:0}to{opacity:1}}.sig-done{animation:sig-done .4s ease-out ${END}s both}`
+  // then a soft light glides across the glass and the hex mark settles in
+  // (delays written out on purpose: 4.53s = END + 0.2, 5.23s = END + 0.9)
+  css += `@keyframes sig-sheen{from{transform:translateX(0) skewX(-14deg)}to{transform:translateX(480%) skewX(-14deg)}}.sig-sheen{animation:sig-sheen 1.6s cubic-bezier(.4,0,.2,1) 4.53s both}`
+  css += `@keyframes sig-mark{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}.sig-mark{animation:sig-mark .7s ease-out 5.23s both}`
+  // fine frosted-glass grain
+  css += `.sig-grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}`
   // visitors who turn off animations see the finished signature straight away
-  css += "@media (prefers-reduced-motion:reduce){.sig-w,.sig-done{animation:none!important}.sig-n{display:none}}"
+  css += "@media (prefers-reduced-motion:reduce){.sig-w,.sig-done,.sig-mark{animation:none!important}.sig-n,.sig-sheen{display:none}}"
   return css
 }
 
@@ -174,33 +180,57 @@ export default function AnimatedSignature() {
   return (
     <div
       className="
+        group/sig
         relative isolate
         overflow-hidden
         rounded-2xl
-        border border-white/[0.08]
-        bg-linear-to-b from-white/[0.05] to-white/[0.012]
-        px-7 py-6 sm:px-9 sm:py-7
-        shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]
+        bg-linear-to-b from-white/[0.04] to-white/[0.01]
+        px-10 py-8 sm:px-14 sm:py-11
+        shadow-[0_28px_56px_-28px_rgba(0,0,0,0.85),inset_0_-18px_36px_-28px_rgba(0,0,0,0.6)]
         backdrop-blur-md
       "
     >
       <style>{CSS}</style>
 
-      {/* glass highlight along the top edge and a soft cyan glow in the corner */}
+      {/* frosted grain */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent"
+        className="sig-grain pointer-events-none absolute inset-0 -z-10 opacity-[0.07] mix-blend-overlay"
+      />
+
+      {/* faint light behind the ink */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_50%_58%,rgba(85,185,213,0.07),transparent_72%)]"
+      />
+
+      {/* hairline edge: catches the light along the top, fades down the sides, a hint of cyan in the far corner */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] p-px [background:linear-gradient(160deg,rgba(255,255,255,0.18),rgba(255,255,255,0.06)_28%,rgba(255,255,255,0.03)_62%,rgba(85,185,213,0.22))] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)]"
+      />
+
+      {/* bright sliver along the top edge */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent"
+      />
+
+      {/* a soft light glides across once the signature is done, and again on hover */}
+      <span
+        aria-hidden="true"
+        className="sig-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 bg-linear-to-r from-transparent via-white/[0.07] to-transparent"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -top-16 -z-10 h-44 w-44 rounded-full bg-accent/[0.10] blur-3xl"
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/[0.06] to-transparent group-hover/sig:translate-x-[480%] group-hover/sig:transition-[translate] group-hover/sig:duration-1000 group-hover/sig:ease-out motion-reduce:hidden"
       />
 
       <svg
         viewBox={`${VX} ${VY} ${VW} ${VH}`}
         role="img"
         aria-label="0xrox signature"
-        className="block h-auto w-full overflow-visible drop-shadow-[0_0_7px_rgba(85,185,213,0.42)]"
+        className="relative block h-auto w-full overflow-visible drop-shadow-[0_0_5px_rgba(85,185,213,0.2)]"
       >
         <defs>
           <linearGradient id="sig-ink" gradientUnits="userSpaceOnUse" x1={VX} y1={VY} x2={VX + VW} y2={VY + VH}>
@@ -235,6 +265,15 @@ export default function AnimatedSignature() {
           ))}
         </g>
       </svg>
+
+      {/* 0x726f78 is "rox" in hex, so it reads as 0xrox */}
+      <p
+        aria-hidden="true"
+        title={'"rox" in hex'}
+        className="sig-mark absolute bottom-2.5 right-4 font-mono text-[10px] tracking-wider text-muted/60 sm:bottom-3.5 sm:right-5"
+      >
+        0x726f78
+      </p>
     </div>
   )
 }
