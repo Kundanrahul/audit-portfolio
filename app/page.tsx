@@ -1,7 +1,6 @@
 import Link from "next/link"
-import Image from "next/image"
 import { client } from "@/sanity/lib/client"
-import Signature from "./assets/signature.png"
+import AnimatedSignature from "./components/AnimatedSignature"
 import BlockchainAnimation, {
   ProtocolScroller,
 } from "./components/BlockchainAnimation"
@@ -133,24 +132,15 @@ export default async function Home() {
           lg:justify-start
         ">
           <div className="
-            w-[62%]
-            max-w-[310px]
-            sm:w-[48%]
-            lg:w-[85%]
+            w-[82%]
+            max-w-[340px]
+            sm:w-[60%]
+            sm:max-w-[400px]
+            lg:w-[90%]
+            lg:max-w-[440px]
             animate-float
           ">
-            <Image
-              src={Signature}
-              alt="Signature of rox_k"
-              priority
-              className="
-                mx-auto
-                h-auto w-full
-                drop-shadow-[0_4px_25px_rgba(0,0,0,0.4)]
-                transition-transform duration-500
-                hover:scale-[1.03]
-              "
-            />
+            <AnimatedSignature />
           </div>
         </div>
 
