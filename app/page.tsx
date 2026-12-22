@@ -294,7 +294,7 @@ export default async function Home() {
                 focus-visible:ring-accent
               "
             >
-              View Contests
+              View Audits
               <ArrowUpRightIcon className="h-4 w-4" />
             </Link>
 
@@ -377,7 +377,7 @@ export default async function Home() {
               </p>
 
               <p className="mt-0.5 text-[10px] sm:text-xs text-muted">
-                Contests
+                Public & Private Audits
               </p>
             </div>
           </div>
