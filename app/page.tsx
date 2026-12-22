@@ -377,7 +377,7 @@ export default async function Home() {
               </p>
 
               <p className="mt-0.5 text-[10px] sm:text-xs text-muted">
-                Public & Private Audits
+                Audits
               </p>
             </div>
           </div>
